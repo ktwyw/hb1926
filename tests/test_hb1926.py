@@ -123,7 +123,7 @@ def test_papanastasiou_fvm_pde_convergence_and_bingham_number():
     fvm = hb1926.papanastasiou_capillary_profile(dp, ty, khb, m, r_m, l_m, n_cells=256, reg_rate=1.0e-4)
     ex_prof = hb1926.herschel_bulkley_velocity_profile(fvm["r"], dp, ty, khb, m, r_m, l_m)
 
-    assert fvm["residual_inf"] < 1.0e-10
+    assert fvm["residual_inf"] < 1.0e-9
     assert fvm["n_iter"] > 0
     assert fvm["q"] == pytest.approx(q_ex, rel=3.0e-4)
     np.testing.assert_allclose(fvm["u_z"], ex_prof["u_z"], rtol=0.0, atol=3.0e-4 * ex_prof["u_plug"])

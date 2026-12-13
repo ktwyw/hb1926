@@ -797,21 +797,25 @@ def papanastasiou_capillary_profile(
         st_it = 0
         while res_inf > stage_tol and st_it < max_iter:
             du = solve_banded((1, 1), ab, -res)
+            u_scale = max(float(np.max(np.abs(u))), 1.0e-300)
+            if float(np.max(np.abs(du))) <= 1.0e-14 * u_scale:
+                break
             norm0 = float(np.linalg.norm(res))
             alpha = 1.0
+            accepted = False
             while alpha >= 1.0e-8:
                 u_try = u + alpha * du
                 res_try, ab_try = _residual_and_jac(u_try, float(reg_cur))
                 if float(np.linalg.norm(res_try)) < norm0:
                     u, res, ab = u_try, res_try, ab_try
+                    accepted = True
                     break
                 alpha *= 0.5
-            else:
-                u = u + alpha * du
-                res, ab = _residual_and_jac(u, float(reg_cur))
             st_it += 1
             total_it += 1
             res_inf = float(np.max(np.abs(res))) / tau_scale
+            if not accepted or float(np.max(np.abs(alpha * du))) <= 1.0e-14 * u_scale:
+                break
     n_it = total_it
 
     u_full = np.zeros(n_cells + 1, dtype=float)

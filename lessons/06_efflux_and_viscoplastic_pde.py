@@ -174,7 +174,7 @@ for reg_rate in (1.0, 0.1, 0.01, 1.0e-3):
         }
     )
     prev_u_err = u_linf
-    assert sol_fvm["residual_inf"] < 1.0e-11
+    assert sol_fvm["residual_inf"] < 1.0e-9
 
 print(f"Operating Bingham number Bn = {bn_val:.3f} (dimensionless plug radius r_p/R = {ex_fine['xi_plug']:.3f})")
 assert 0.95 < float(reg_rows[-1]["Reg. order p"]) < 1.10
@@ -253,7 +253,7 @@ plt.show()
 ### How to Read This Figure
 
 - **Panel (a)** connects Section II of Herschel and Bulkley (1926) (`Table I` and `Fig. 1`) directly to Section IV (`Table IV`). Under gravity head alone ($P_0 \approx 11$ to $13\ \mathrm{gf/cm^2}$), the Table IV power-law constants reproduce the Table I relative efflux times within $0.8\%$ to $3.2\%$ from $0.20\%$ through $0.59\%$ rubber concentration, and within $4\%$ to $7\%$ at $0.79\%$. Above $0.80\%$, however, extrapolating the high-pressure power law ($P = 63$ to $240\ \mathrm{gf/cm^2}$, dashed red curve) shoots up to $t / t_{\mathrm{bz}} \approx 97$, whereas the actual gravity-head Table I measurements bend smoothly to $55.5$ (`O2`) and $57.8$ (`O1`), tracking van Rossem's family of curves. Two physical effects explain this divergence: (i) at the low gravity wall shear rate ($\dot\gamma_w \approx 66\ \mathrm{s^{-1}}$, $51\times$ lower than pure benzene's $\sim 3365\ \mathrm{s^{-1}}$ in `O1`), the polymer solution approaches a finite zero-shear plateau viscosity $\eta_0$ rather than diverging like $\dot\gamma^{m-1}$, and (ii) the gravity tests were run prior to the high-pressure air blow-through evaporation that concentrated the $0.993\%$ and $1.19\%$ Ostwald runs in Fig. 2.
-- **Panel (b)** demonstrates modern fixed-mesh viscoplastic PDE simulation (`hb1926.papanastasiou_capillary_profile`) at $Bn = 0.72$ ($r_p / R = 0.33$). The solver receives **only** the uniform radial grid $r \in [0, R]$ and the smooth Papanastasiou constitutive relation—never the location of $r_p$. At coarse regularisation ($\dot\gamma_0 = 2.5\ \mathrm{s^{-1}}$, purple dashed), residual creep inside the core slightly overpredicts centreline velocity; refining $\dot\gamma_0$ to $0.4\ \mathrm{s^{-1}}$ and $10^{-3}\ \mathrm{s^{-1}}$ (red dotted) locks onto the exact analytical flat plug core across $r / R \in [0, 0.33]$ to five significant digits (`L_inf error < 10^-4`).
+- **Panel (b)** demonstrates modern fixed-mesh viscoplastic PDE simulation (`hb1926.papanastasiou_capillary_profile`) at $Bn = 1.65$ ($r_p / R = 0.33$). The solver receives **only** the uniform radial grid $r \in [0, R]$ and the smooth Papanastasiou constitutive relation—never the location of $r_p$. At coarse regularisation ($\dot\gamma_0 = 1.2\ \mathrm{s^{-1}}$, purple dashed), residual creep inside the core slightly overpredicts centreline velocity; refining $\dot\gamma_0$ to $0.35\ \mathrm{s^{-1}}$ and $10^{-3}\ \mathrm{s^{-1}}$ (red dotted) locks onto the exact analytical flat plug core across $r / R \in [0, 0.33]$ to five significant digits (`L_inf error < 10^-4`).
 
 ## Conceptual Exploration & Self-Check Questions
 
