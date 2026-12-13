@@ -26,10 +26,10 @@ The German paper is a translation of the authors' English manuscript, but the pr
 | (7) | (3) | Stiffness $S$. |
 | (8) | (4) | $q = kP^n$; the English paper adds $q = k'(gP)^n$. |
 | (9) | — | Farrow and Lowe's coefficient $k$ with the constant $(\mu)$. |
-| (9a), in a footnote | — | Dryden's coefficient for a shear stress $= (\mu \times \text{rate of shear})^{1/n}$. |
+| (9a), in a footnote | — | Dryden's coefficient for a shearing force $= (\mu \times \text{rate of shear})^{1/n}$ (*Scherkraft* $= (\mu\cdot\text{Größe der Scherung})^{1/n}$). |
 | (10) | (5) | Initial pressure: $q = k(P-K)^n$ in German; $q = k''(gP - A)^n$ in English. |
-| (11) | — | Ostwald's equation for colloidal solutions. |
-| (12) | (6) | $\dfrac{d^4}{L}\cdot\dfrac{(P-K)^n}{q} = I$. |
+| (11) | — | Ostwald's equation for colloidal solutions, printed in the German text as $t = k_1(t - t_w)^n$ (omitting driving pressure). |
+| (12) | (6) | $\dfrac{d^4}{L}\cdot\dfrac{(P-K)^n}{q} = I$ (the German prints uppercase $L$ and lowercase $k$; the English prints lowercase $l$ and uppercase $K$). |
 
 ## Tables
 
@@ -48,8 +48,8 @@ The German paper is a translation of the authors' English manuscript, but the pr
 | Fig. 2 | — | Flow–pressure curves, Ostwald viscometers |
 | Fig. 3 | Fig. 2 | Flow–pressure curves, Bingham viscometer No. 3 |
 | Fig. 4 | Fig. 3 | Yield shear value against concentration |
-| Fig. 5 | Fig. 4 | Stiffness and mobility against concentration |
-| Fig. 6 | Fig. 5 | Logarithmic flow–pressure curves, Bingham viscometers |
+| Fig. 5 | Fig. 4 | Stiffness and mobility against concentration (ASTM Fig. 4 includes the Bingham No. 3 stiffness point at $1.107\%$, $S \approx 0.0898$, omitted when German Fig. 5 cropped its ordinate below $0.095$) |
+| Fig. 6 | Fig. 5 | Logarithmic flow–pressure curves, Bingham viscometers (ASTM Fig. 5 misprints the pressure unit as "lb. per sq. cm." for "g. per sq. cm.") |
 | Fig. 7 | Fig. 6 | $n$ and $I$ against concentration |
 | — | Fig. 1 of the discussion | Types of flow–pressure graphs (schematic) |
 
@@ -57,7 +57,7 @@ The German paper is a translation of the authors' English manuscript, but the pr
 
 **Only in the German paper**
 
-- The classification of materials into true liquids and plastic materials, and the definition of consistency, in the Introduction.
+- The classification of materials into true liquids and plastic materials, and the definition of consistency, in the Introduction (where the German cites Bingham and Jackson, 1917, in place of Bingham, 1918, and omits inline callouts for footnotes 2 and 3).
 - Kirchhof's measurements and the reasons for his low times of flow.
 - Maxwell's definitions of soft, viscous and solid bodies, as quoted by Bingham.
 - The statement, after Eq. (7), that the stiffness formula cannot be derived exactly from Bingham's law (rate of shear proportional to the excess of the shearing force over a constant value $f$, below which there is no flow) unless there is slip at the wall.

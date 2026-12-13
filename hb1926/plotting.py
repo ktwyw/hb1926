@@ -1,9 +1,9 @@
 """Publication plotting utilities for Herschel & Bulkley (1926) notebooks.
 
 Imported lazily via ``hb1926.plotting`` so ``import hb1926`` never imports
-``matplotlib``. Uses the Josey et al. (Nature 636, 635-639, 2024) 14-stop
-diverging palette and clean notebook typography without overriding interactive
-Jupyter backends.
+``matplotlib``. Uses the Josey, S. A. et al. (Nature 636, 635-639, 2024,
+doi:10.1038/s41586-024-08368-y) 14-stop diverging palette and clean notebook
+typography without overriding interactive Jupyter backends.
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ COLORS: dict[str, str] = {n: "#%02x%02x%02x" % rgb for n, rgb in zip(_NAMES, JOS
 INSTR: dict[str, dict[str, str]] = {
     "O1": dict(label="Ostwald No. 1", color=COLORS["cobalt"], text=COLORS["cobalt"], marker="o", mfc="white"),
     "O2": dict(label="Ostwald No. 2", color=COLORS["cerulean"], text="#2e7399", marker="x", mfc=COLORS["cerulean"]),
-    "B3": dict(label="Bingham No. 3", color=COLORS["crimson"], text=COLORS["crimson"], marker="^", mfc="white"),
+    "B3": dict(label="Bingham No. 3", color=COLORS["carmine"], text=COLORS["carmine"], marker="^", mfc="white"),
     "B2": dict(label="Bingham No. 2", color=COLORS["vermilion"], text="#b8443a", marker="s", mfc="white"),
 }
 

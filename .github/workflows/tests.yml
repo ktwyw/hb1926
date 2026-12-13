@@ -45,6 +45,8 @@ jobs:
               3200.0, 2.2, 0.85, 0.72, 5.0e-4, 0.12, n_cells=64, method='gauss_legendre'
           )
           assert np.isclose(q_cf, q_gl, rtol=1e-13)
+          fvm = hb1926.papanastasiou_capillary_profile(3200.0, 2.2, 0.85, 0.72, 5.0e-4, 0.12, n_cells=128, reg_rate=1e-3)
+          assert fvm['residual_inf'] < 1e-10 and np.isclose(fvm['q'], q_cf, rtol=2e-3)
           print('Minimal wheel verified:', hb1926.__version__, q_cf)
           "
 
@@ -75,6 +77,8 @@ jobs:
         run: |
           python tools/build_notebooks.py --check
           python tools/check_notebooks.py
-      - name: Fresh in-kernel execution of all 10 notebooks (Ubuntu Python 3.12)
+      - name: Fresh in-kernel execution of all 12 notebooks (Ubuntu Python 3.12)
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-        run: python tools/execute_inprocess.py
+        run: |
+          python tools/execute_inprocess.py --output-dir /tmp/fresh_build
+          python tools/check_notebooks.py --root /tmp/fresh_build

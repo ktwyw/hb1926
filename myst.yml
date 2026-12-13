@@ -67,6 +67,7 @@ project:
         - file: notebooks/03_modern_replot.ipynb
         - file: notebooks/04_vocabulary.ipynb
         - file: notebooks/05_herschel_bulkley_capillary_law.ipynb
+        - file: notebooks/06_efflux_and_viscoplastic_pde.ipynb
         - title: Worked solutions
           children:
             - file: solutions/01_solutions.ipynb
@@ -74,6 +75,7 @@ project:
             - file: solutions/03_solutions.ipynb
             - file: solutions/04_solutions.ipynb
             - file: solutions/05_solutions.ipynb
+            - file: solutions/06_solutions.ipynb
         - file: docs/VALIDATION.md
     - file: references.md
 site:

@@ -1,19 +1,20 @@
-"""Worked Solutions for Chapter 04: Apparent Bingham Intercept on Power-Law Fluids & Buckingham-Reiner Bias."""
+"""Worked Solutions for Chapter 04: Apparent Bingham Intercept, Buckingham-Reiner Bias & Gravity Metrology."""
 from __future__ import annotations
 
-from lessons._preamble import BOOTSTRAP_CELL, code, md
+from lessons._preamble import BOOTSTRAP_CELL, code, md, nav_header
 
 CELLS: list[tuple[str, str]] = [
     md(
-        r"""
-# Chapter 4 — Worked Solutions: Bingham Tangent Artefacts and Buckingham–Reiner Finite-Pressure Bias
+        nav_header(4, is_solution=True)
+        + r"""
 
-> **Back to chapter:** [4. The 1926 Vocabulary, CGS-to-SI Dictionary, and Buckingham–Reiner Theory](../notebooks/04_vocabulary.ipynb)
+# Chapter 4 — Worked Solutions: Bingham Tangent Artefacts, Buckingham–Reiner Bias, and CGS Gravity Metrology
 
-Complete derivations, code, assertions, and plots for Chapter 4:
+Complete derivations, code, assertions, and plots for all three Chapter 4 exercises:
 
-1. **Analytical proof that a yield-free power-law fluid ($q = k P^n, n > 1$) exhibits a spurious Bingham intercept $p_{\mathrm{tan}} = \frac{n - 1}{n} P_{\max}$ and apparent yield stress $f_{\mathrm{tan}} = \frac{n - 1}{n}\tau_{w,\max}$**, tested directly against Table III (`B3` and `B2`).
-2. **Finite-pressure Buckingham–Reiner tangent error** in apparent yield stress and plastic viscosity at $\tau_{w,\max} / \tau_y = 2.5$ ($\xi = 0.4$).
+1. **Analytical proof that a yield-free power-law fluid ($q = k P^n, n > 1$) exhibits a spurious Bingham intercept $p_{\mathrm{tan}} = \frac{n - 1}{n} P_0$ and apparent yield stress $f_{\mathrm{tan}} = \frac{n - 1}{n}\tau_w(P_0)$**, tested across Table III (`B3` and `B2`).
+2. **Finite-pressure Buckingham–Reiner tangent error** in apparent yield stress and plastic viscosity at $\tau_w / \tau_y = 2.5$ ($\xi = 0.4$).
+3. **Metrological comparison of `G_HB1926 = 981.0 cm/s²` vs `G_STD = 980.665 cm/s²`** on $(f, S, R = OE / OF)$.
 """
     ),
     code(BOOTSTRAP_CELL),
@@ -33,7 +34,7 @@ $$
 p_{\mathrm{tan}} = P_0\left(1 - \frac{1}{n}\right) = \frac{n - 1}{n}\,P_0 \qquad \Longrightarrow \qquad f_{\mathrm{tan}} = \frac{n - 1}{n}\,\tau_w(P_0).
 $$
 
-Thus even when the true yield stress is **identically zero**, Bingham's graphical tangent produces an apparent yield stress proportional to the upper operating stress $\tau_w(P_0)$ of each capillary. Because the narrow tube `B2` was operated at higher wall stresses than `B3`, its apparent $f$ is systematically larger.
+Thus even when the true yield stress is identically zero, Bingham's graphical tangent produces an apparent yield stress proportional to the upper operating stress $\tau_w(P_0)$ of each capillary.
 """
     ),
     code(
@@ -47,9 +48,15 @@ for _, r4 in t4[t4["viscometer"].isin(["B3", "B2"])].iterrows():
     v, c, n_val, k_val = str(r4["viscometer"]), float(r4["conc_pct"]), float(r4["n"]), float(r4["K_g_per_cm2"])
     sub = t3[(t3["viscometer"] == v) & np.isclose(t3["conc_pct"], c)]
     dv, lv = float(visc[v]["d_cm"]), float(visc[v]["l_cm"])
-    bf = hb1926.bingham_high_pressure_fit(sub["P_g_per_cm2"], sub["q_cm3_per_s"], dv, lv, n_top=4, g=hb1926.G_HB1926)
+    bf_1926 = hb1926.bingham_high_pressure_fit(sub["P_g_per_cm2"], sub["q_cm3_per_s"], dv, lv, n_top=4, g=hb1926.G_HB1926)
+    bf_std = hb1926.bingham_high_pressure_fit(sub["P_g_per_cm2"], sub["q_cm3_per_s"], dv, lv, n_top=4, g=hb1926.G_STD)
+
+    # Exercise 3 verification: p_intercept (hence R = K / p_intercept) is strictly g-invariant, while f and S scale as G_HB1926 / G_STD
+    assert np.isclose(bf_1926["p_intercept_gf_cm2"], bf_std["p_intercept_gf_cm2"], rtol=1e-15)
+    assert np.isclose(bf_1926["f_pa"] / bf_std["f_pa"], hb1926.G_HB1926 / hb1926.G_STD, rtol=1e-14)
+    assert np.isclose(bf_1926["S_pa_s"] / bf_std["S_pa_s"], hb1926.G_HB1926 / hb1926.G_STD, rtol=1e-14)
+
     p_top4_mean = float(sub.nlargest(4, "P_g_per_cm2")["P_g_per_cm2"].mean())
-    # Shifted power-law tangent at P0: q = k (P - K)^n -> p_tan = K + ((n - 1)/n) * (P0 - K)
     p_tan_pred = k_val + ((n_val - 1.0) / n_val) * (p_top4_mean - k_val)
     f_pred_pa = float(hb1926.wall_shear_stress_dyn_cm2(p_tan_pred, dv, lv, g=hb1926.G_HB1926)) * 0.1
     tan_rows.append(
@@ -57,16 +64,19 @@ for _, r4 in t4[t4["viscometer"].isin(["B3", "B2"])].iterrows():
             "Series": f"{v} {c:.3f}%",
             "viscometer": v,
             "P0_top4 (gf/cm^2)": round(p_top4_mean, 1),
-            "f_top4_OLS (Pa)": round(bf["f_pa"], 2),
+            "f_top4_OLS (Pa)": round(bf_1926["f_pa"], 2),
             "f_tangent_theory (Pa)": round(f_pred_pa, 2),
-            "Rel. diff (%)": round(100.0 * (f_pred_pa / bf["f_pa"] - 1.0), 2),
+            "Rel. diff (%)": round(100.0 * (f_pred_pa / bf_1926["f_pa"] - 1.0), 2),
         }
     )
 
 df_tan = pd.DataFrame(tan_rows)
 med_err = float(np.median(np.abs(df_tan["Rel. diff (%)"])))
+grav_shift_pct = 100.0 * (hb1926.G_HB1926 / hb1926.G_STD - 1.0)
 print(f"Median difference between power-law tangent formula and top-4 Bingham fit across all 10 series: {med_err:.2f}%")
+print(f"Gravity convention shift G_HB1926 / G_STD on f and S: +{grav_shift_pct:.4f}% (0.0000% on R = OE/OF)")
 assert med_err < 8.0
+assert np.isclose(grav_shift_pct, 0.03416049, rtol=1e-5)
 df_tan.set_index("Series")
 """
     ),
@@ -75,12 +85,10 @@ df_tan.set_index("Series")
 # Exercise 2: Finite-pressure Buckingham-Reiner tangent error at tau_w / tau_y = 2.5 (xi = 0.4)
 xi_op = 0.4
 r_ratio = float(hb1926.buckingham_reiner_tangent_ratio(xi_op))
-of_over_oe = 1.0 / r_ratio  # apparent f / tau_y
-# Derivative of q_BR = C * tau_w * (1 - 4/3 xi + 1/3 xi^4) = C * (tau_w - 4/3 tau_y + 1/3 tau_y^4 / tau_w^3)
+of_over_oe = 1.0 / r_ratio
 # wrt tau_w is C * (1 - tau_y^4 / tau_w^4) = C * (1 - xi^4), so apparent stiffness S_tan = eta_p / (1 - xi^4)
 stiffness_over_etap = 1.0 / (1.0 - (xi_op ** 4))
 
-# Verify numerically by finite difference on buckingham_reiner_flow
 tau_y_ref, etap_ref, rad_ref, len_ref = 5.0, 0.25, 1.0e-3, 0.10
 dp_op = (2.0 * len_ref / rad_ref) * (tau_y_ref / xi_op)
 eps = 1.0e-4 * dp_op
@@ -111,17 +119,28 @@ ax1.set_ylim(0, 25)
 ax1.set_xlabel(r"Power-law tangent prediction $f_{\mathrm{tan}}$ ($\mathrm{Pa}$)")
 ax1.set_ylabel(r"Measured top-4 Bingham $f$ ($\mathrm{Pa}$)")
 ax1.set_title("(a) Spurious Bingham $f$ predicted from $(n, P_0)$")
-ax1.legend(loc="upper left")
+ax1.legend(loc="upper left", fontsize=7.8)
 
-alpha_grid = np.linspace(1.25, 10.0, 200)  # tau_w / tau_y
+alpha_grid = np.linspace(1.25, 10.0, 200)
 xi_grid = 1.0 / alpha_grid
-ax2.plot(alpha_grid, 1.0 / hb1926.buckingham_reiner_tangent_ratio(xi_grid), color=COLORS["crimson"], lw=1.6,
-         label=r"Apparent yield ratio $f / \tau_y \to 4/3$")
-ax2.plot(alpha_grid, 1.0 / (1.0 - xi_grid ** 4), color=COLORS["cobalt"], lw=1.6, ls="--",
-         label=r"Apparent viscosity ratio $S / \eta_p \to 1$")
-ax2.axhline(4.0 / 3.0, color=COLORS["crimson"], ls=":", lw=0.9)
+ax2.plot(
+    alpha_grid,
+    1.0 / hb1926.buckingham_reiner_tangent_ratio(xi_grid),
+    color=COLORS["carmine"],
+    lw=1.6,
+    label=r"Apparent yield ratio $f / \tau_y \to 4/3$",
+)
+ax2.plot(
+    alpha_grid,
+    1.0 / (1.0 - xi_grid ** 4),
+    color=COLORS["cobalt"],
+    lw=1.6,
+    ls="--",
+    label=r"Apparent viscosity ratio $S / \eta_p \to 1$",
+)
+ax2.axhline(4.0 / 3.0, color=COLORS["carmine"], ls=":", lw=0.9)
 ax2.axhline(1.0, color=INK, ls=":", lw=0.9)
-ax2.set_xlabel(r"Operating wall-stress ratio $\tau_{w,\max} / \tau_y$")
+ax2.set_xlabel(r"Operating wall-stress ratio $\tau_w / \tau_y$")
 ax2.set_ylabel("Ratio of graphical Bingham estimate to true value")
 ax2.set_title("(b) Finite-pressure Buckingham–Reiner bias")
 ax2.legend(loc="upper right", fontsize=7.6)

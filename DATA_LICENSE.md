@@ -5,7 +5,7 @@ The translations, editorial notes and text of the book, the redrawn figures in `
 
 Please cite as described in `CITATION.cff` and on the book's "How to cite" page.
 
-The code (`scripts/`, `templates/` and the code cells of `notebooks/`) is under the MIT licence in `LICENSE`.
+The software and source code (`hb1926/`, `lessons/`, `solution_lessons/`, `scripts/`, `tools/`, `tests/`, `docs/validate.py`, `templates/`, and the code cells of `notebooks/` and `solutions/`) are released under the MIT licence in `LICENSE`.
 
 The 1926 papers themselves are cited, not redistributed, except for the transcription of the English paper, which was published in the United States in 1926 and has been in the U.S. public domain since 1 January 2022. See `front/copyright.md`.
 

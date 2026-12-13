@@ -84,8 +84,8 @@ def effective_pressure_gf_cm2(
     pm = np.asarray(P_manometer_gf_cm2, dtype=float)
     h0 = np.asarray(h0_cm, dtype=float)
     t = np.asarray(t_s, dtype=float)
-    if np.any(t <= 0) or C <= 0:
-        raise ValueError("Flow time t_s and constant C must be positive.")
+    if rho_g_cm3 <= 0 or np.any(t <= 0) or C <= 0:
+        raise ValueError("Fluid density rho_g_cm3, flow time t_s, and constant C must be positive.")
     return _as_num(pm + h0 * rho_g_cm3 - (B * rho_g_cm3) / (C * (t ** 2)))
 
 
@@ -100,8 +100,8 @@ def apparent_viscosity_poise(
     """Apparent Newtonian viscosity ``mu`` in poise from Eq. (1)/(2) (after KE correction)."""
     p = np.asarray(P_gf_cm2, dtype=float)
     q = np.asarray(q_cm3_s, dtype=float)
-    if d_cm <= 0 or l_cm <= 0 or np.any(q <= 0):
-        raise ValueError("Capillary dimensions and flow rate q_cm3_s must be positive.")
+    if d_cm <= 0 or l_cm <= 0 or g <= 0 or np.any(p <= 0) or np.any(q <= 0):
+        raise ValueError("Capillary dimensions, gravity, pressure P_gf_cm2, and flow rate q_cm3_s must be positive.")
     return _as_num((np.pi * g * (d_cm ** 4) * p) / (128.0 * q * l_cm))
 
 
@@ -265,8 +265,12 @@ def hb1926_empirical_I(
     K_gf_cm2: float = 0.0,
 ):
     """Point-by-point empirical ``I = (d^4 / l) * (P - K)^n / q`` from Eq. (12)."""
+    if n <= 0 or d4_over_l_cm3 <= 0 or K_gf_cm2 < 0:
+        raise ValueError("Require n > 0, d4_over_l_cm3 > 0, and K_gf_cm2 >= 0.")
     p = np.asarray(P_gf_cm2, dtype=float)
     q = np.asarray(q_cm3_s, dtype=float)
+    if p.shape != q.shape:
+        raise ValueError("P_gf_cm2 and q_cm3_s must have matching shapes.")
     if np.any(p <= K_gf_cm2) or np.any(q <= 0):
         raise ValueError("Require P > K and q > 0 to evaluate empirical constant I.")
     return _as_num(d4_over_l_cm3 * ((p - K_gf_cm2) ** n) / q)
@@ -286,8 +290,12 @@ def fit_hb1926_loglog(
     strongly, matching graphical straight-line drawing where equal visual tolerance
     at high ``q`` corresponds to smaller ``delta(log q) = delta(q) / (q ln 10)``.
     """
+    if d4_over_l_cm3 <= 0 or K_gf_cm2 < 0:
+        raise ValueError("Require d4_over_l_cm3 > 0 and K_gf_cm2 >= 0.")
     p = np.asarray(P_gf_cm2, dtype=float)
     q = np.asarray(q_cm3_s, dtype=float)
+    if p.shape != q.shape or p.ndim != 1 or p.size < 2:
+        raise ValueError("P_gf_cm2 and q_cm3_s must be 1D arrays of equal length >= 2.")
     if np.any(p <= K_gf_cm2) or np.any(q <= 0):
         raise ValueError("Require P > K and q > 0 for log-log regression.")
     x = np.log10(p - K_gf_cm2)
@@ -303,6 +311,8 @@ def fit_hb1926_loglog(
             raise ValueError(f"Unknown weight mode {weights!r}.")
     else:
         w = np.asarray(weights, dtype=float)
+        if w.shape != x.shape or np.any(w <= 0):
+            raise ValueError("Custom weights must match P_gf_cm2 shape and be strictly positive.")
     n_fit, intercept = np.polyfit(x, y, 1, w=w)
     k_fit = float(10.0 ** intercept)
     i_fit = float(d4_over_l_cm3 / k_fit)
@@ -344,8 +354,12 @@ def dryden_power_law_parameters(
     n_val = np.asarray(n, dtype=float)
     d_val = np.asarray(d_cm, dtype=float)
     l_val = np.asarray(l_cm, dtype=float)
+    if g <= 0 or np.any(i_val <= 0) or np.any(n_val <= 0) or np.any(d_val <= 0) or np.any(l_val <= 0):
+        raise ValueError("Require I, n, d_cm, l_cm, and g to be strictly positive.")
     d4l_exact = (d_val ** 4) / l_val
     d4l_used = d4l_exact if d4_over_l_cm3 is None else np.asarray(d4_over_l_cm3, dtype=float)
+    if np.any(d4l_used <= 0):
+        raise ValueError("Require d4_over_l_cm3 > 0.")
 
     k_1926 = d4l_used / i_val
     mu_dryden = (
@@ -395,6 +409,8 @@ def weissenberg_rabinowitsch_shear_rate(
     """
     p = np.asarray(P_gf_cm2, dtype=float)
     q = np.asarray(q_cm3_s, dtype=float)
+    if p.shape != q.shape:
+        raise ValueError("P_gf_cm2 and q_cm3_s must have matching shapes.")
     if d_cm <= 0 or np.any(p <= 0) or np.any(q <= 0):
         raise ValueError("Require d_cm, P_gf_cm2, and q_cm3_s > 0.")
     gd_app = (32.0 * q) / (np.pi * (d_cm ** 3))
@@ -410,15 +426,19 @@ def weissenberg_rabinowitsch_shear_rate(
             raise ValueError("n_1926 > 0 is required when method='constant_n'.")
         b_local = np.full_like(p, float(n_1926))
     elif method in ("pchip", "poly2"):
-        if p.size < 3:
-            raise ValueError(f"Need at least 3 points for method={method!r}.")
+        if p.ndim != 1 or p.size < 3:
+            raise ValueError(f"Need a 1D array of at least 3 points for method={method!r}.")
         ln_p = np.log(p)
         ln_q = np.log(q)
-        order = np.argsort(ln_p)
+        uniq_lp, inv_idx = np.unique(ln_p, return_inverse=True)
+        if uniq_lp.size < 3:
+            raise ValueError(f"Need at least 3 distinct pressures for method={method!r}.")
         if method == "pchip":
-            spline = PchipInterpolator(ln_p[order], ln_q[order])
+            uniq_lq = np.array([float(np.mean(ln_q[inv_idx == k])) for k in range(uniq_lp.size)])
+            spline = PchipInterpolator(uniq_lp, uniq_lq)
             b_local = spline.derivative()(ln_p)
         else:
+            order = np.argsort(ln_p)
             c2, c1, _ = np.polyfit(ln_p[order], ln_q[order], 2)
             b_local = 2.0 * c2 * ln_p + c1
     else:
@@ -444,32 +464,36 @@ def herschel_bulkley_capillary_flow(
     tau_y: float,
     k_hb: float,
     m: float,
-    radius: float,
-    length: float,
+    radius: ArrayLike,
+    length: ArrayLike,
 ):
     """Exact closed-form volumetric flow rate for a Herschel-Bulkley fluid in a tube.
 
     Constitutive model: ``tau = tau_y + k_hb * gamma_dot^m`` for ``tau > tau_y``,
     and ``gamma_dot = 0`` for ``tau <= tau_y`` (with ``tau_y >= 0``, ``k_hb > 0``,
     ``m > 0``). All inputs use any coherent unit system (e.g. SI: Pa, Pa*s^m, m -> m^3/s;
-    or CGS: dyn/cm^2, dyn*s^m/cm^2, cm -> cm^3/s).
+    or CGS: dyn/cm^2, dyn*s^m/cm^2, cm -> cm^3/s). ``radius`` and ``length`` may be
+    scalars or arrays broadcastable against ``delta_p``.
 
     Unifies:
     - Power-law / Dryden Eq. (9a) when ``tau_y = 0`` (with ``m = 1 / n``);
     - Buckingham-Reiner when ``m = 1`` (with ``k_hb = eta_p``);
     - Hagen-Poiseuille when ``tau_y = 0`` and ``m = 1``.
     """
-    if tau_y < 0 or k_hb <= 0 or m <= 0 or radius <= 0 or length <= 0:
+    r_arr = np.asarray(radius, dtype=float)
+    l_arr = np.asarray(length, dtype=float)
+    if tau_y < 0 or k_hb <= 0 or m <= 0 or np.any(r_arr <= 0) or np.any(l_arr <= 0):
         raise ValueError("Require tau_y >= 0 and k_hb, m, radius, length > 0.")
-    dp = np.asarray(delta_p, dtype=float)
+    dp, r_b, l_b = np.broadcast_arrays(np.asarray(delta_p, dtype=float), r_arr, l_arr)
     sign = np.sign(dp)
-    tau_w = np.abs(dp) * radius / (2.0 * length)
+    tau_w = np.abs(dp) * r_b / (2.0 * l_b)
     a = 1.0 / m
 
     q_mag = np.zeros_like(tau_w, dtype=float)
     mask = tau_w > tau_y
     if np.any(mask):
         tw = tau_w[mask]
+        rm = r_b[mask]
         xi = tau_y / tw
         one_m_xi = 1.0 - xi
         bracket = (
@@ -479,7 +503,7 @@ def herschel_bulkley_capillary_flow(
         )
         q_mag[mask] = (
             np.pi
-            * (radius ** 3)
+            * (rm ** 3)
             * ((tw / k_hb) ** a)
             * (one_m_xi ** (a + 1.0))
             * bracket
@@ -500,7 +524,7 @@ def herschel_bulkley_velocity_profile(
     if tau_y < 0 or k_hb <= 0 or m <= 0 or radius <= 0 or length <= 0:
         raise ValueError("Require tau_y >= 0 and k_hb, m, radius, length > 0.")
     r_arr = np.asarray(r, dtype=float)
-    if np.any((r_arr < 0) | (r_arr > radius + 1e-12)):
+    if np.any((r_arr < 0) | (r_arr > radius * (1.0 + 1.0e-12))):
         raise ValueError("Radial coordinate r must lie in [0, radius].")
     r_clamped = np.clip(r_arr, 0.0, radius)
 
@@ -533,7 +557,7 @@ def herschel_bulkley_velocity_profile(
 
 
 def herschel_bulkley_capillary_flow_numerical(
-    delta_p: float,
+    delta_p: ArrayLike,
     tau_y: float,
     k_hb: float,
     m: float,
@@ -542,7 +566,7 @@ def herschel_bulkley_capillary_flow_numerical(
     *,
     n_cells: int = 256,
     method: str = "midpoint_ode",
-) -> float:
+):
     """Independent numerical capillary solver by radial integration (for verification).
 
     - ``method="midpoint_ode"``: second-order ``O(h^2)`` radial finite-volume/midpoint
@@ -555,83 +579,255 @@ def herschel_bulkley_capillary_flow_numerical(
     """
     if tau_y < 0 or k_hb <= 0 or m <= 0 or radius <= 0 or length <= 0 or n_cells < 2:
         raise ValueError("Invalid parameters for numerical capillary solver.")
-    sign = float(np.sign(delta_p))
-    tau_w = abs(float(delta_p)) * radius / (2.0 * length)
-    if tau_w <= tau_y or tau_w == 0.0:
-        return 0.0
+    if method not in ("gauss_legendre", "midpoint_ode"):
+        raise ValueError(f"Unknown numerical method {method!r}.")
 
-    a = 1.0 / m
-    r_plug = (tau_y / tau_w) * radius
+    def _eval_one(dp_scalar: float) -> float:
+        sign = float(np.sign(dp_scalar))
+        tau_w = abs(dp_scalar) * radius / (2.0 * length)
+        if tau_w <= tau_y or tau_w == 0.0:
+            return 0.0
+        a = 1.0 / m
+        r_plug = (tau_y / tau_w) * radius
+        if method == "gauss_legendre":
+            nodes, weights = roots_legendre(n_cells)
+            u_pts = 0.5 * (nodes + 1.0)
+            du_weights = 0.5 * weights
+            dr_span = radius - r_plug
+            r_pts = r_plug + dr_span * (u_pts ** 2)
+            tau_pts = tau_w * (r_pts / radius)
+            gd_pts = (np.maximum(tau_pts - tau_y, 0.0) / k_hb) ** a
+            jac = 2.0 * dr_span * u_pts
+            q_mag = float(np.pi * np.sum(du_weights * (r_pts ** 2) * gd_pts * jac))
+            return sign * q_mag
 
-    if method == "gauss_legendre":
-        # Map r = r_plug + (R - r_plug) * u^2 (u in [0, 1]) to regularise the
-        # weak endpoint branch point (r - r_plug)^a at r = r_plug.
-        nodes, weights = roots_legendre(n_cells)
-        u_pts = 0.5 * (nodes + 1.0)
-        du_weights = 0.5 * weights
-        dr_span = radius - r_plug
-        r_pts = r_plug + dr_span * (u_pts ** 2)
-        tau_pts = tau_w * (r_pts / radius)
-        gd_pts = (np.maximum(tau_pts - tau_y, 0.0) / k_hb) ** a
-        jac = 2.0 * dr_span * u_pts
-        q_mag = float(np.pi * np.sum(du_weights * (r_pts ** 2) * gd_pts * jac))
-        return sign * q_mag
-
-    if method == "midpoint_ode":
-        # Uniform grid on [0, radius] or [r_plug, radius] using midpoint rule O(h^2):
-        # Integrate du/dr = -gamma_dot(r) backward from u(R) = 0 across n_cells cells on [r_plug, R]
         h = (radius - r_plug) / n_cells
-        # Cell edges r_edges[0] = r_plug ... r_edges[n_cells] = radius
         r_edges = np.linspace(r_plug, radius, n_cells + 1)
         r_mid = 0.5 * (r_edges[:-1] + r_edges[1:])
         tau_mid = tau_w * (r_mid / radius)
         gd_mid = ((tau_mid - tau_y) / k_hb) ** a
-        # u at edges via backward cumulative trapezoidal/midpoint sum from u(R) = 0
         du = gd_mid * h
         u_edges = np.zeros(n_cells + 1, dtype=float)
         u_edges[:-1] = np.cumsum(du[::-1])[::-1]
         u_plug_num = float(u_edges[0])
-        # Trapezoidal rule for 2*pi * int_{r_plug}^R u(r) * r dr + plug flux pi * r_plug^2 * u_plug_num
         integrand = u_edges * r_edges
         q_annulus = 2.0 * np.pi * h * (0.5 * integrand[0] + np.sum(integrand[1:-1]) + 0.5 * integrand[-1])
         q_plug = np.pi * (r_plug ** 2) * u_plug_num
         return sign * float(q_plug + q_annulus)
 
-    raise ValueError(f"Unknown numerical method {method!r}.")
+    dp_arr = np.asarray(delta_p, dtype=float)
+    if dp_arr.ndim == 0:
+        return _eval_one(float(dp_arr))
+    out = np.array([_eval_one(float(v)) for v in dp_arr.ravel()], dtype=float).reshape(dp_arr.shape)
+    return _as_num(out)
 
 
 def herschel_bulkley_pressure_for_flow(
-    q: float,
+    q: ArrayLike,
     tau_y: float,
     k_hb: float,
     m: float,
     radius: float,
     length: float,
-) -> float:
-    """Invert ``herschel_bulkley_capillary_flow`` for driving pressure ``delta_p`` given ``q``."""
+):
+    """Invert ``herschel_bulkley_capillary_flow`` for driving pressure ``delta_p`` given ``q``.
+
+    Note: Because any driving pressure in the static sub-yield interval
+    ``[-2 L tau_y / R, +2 L tau_y / R]`` produces ``q = 0``, this function returns
+    the symmetric equilibrium midpoint ``delta_p = 0.0`` when ``q == 0.0``, whereas
+    ``lim_{q -> 0^+} delta_p(q) = +2 L tau_y / R``. Fully scale-invariant across
+    arbitrary coherent unit rescalings.
+    """
     if tau_y < 0 or k_hb <= 0 or m <= 0 or radius <= 0 or length <= 0:
         raise ValueError("Require tau_y >= 0 and k_hb, m, radius, length > 0.")
-    if q == 0.0:
-        return 0.0
-    sign = 1.0 if q > 0 else -1.0
-    q_target = abs(float(q))
-    dp_yield = 2.0 * length * tau_y / radius
-    # Upper bracket from pure power-law pressure + yield pressure:
-    # For tau_y = 0: q = (pi R^3 / (1/m + 3)) * (tau_w / k_hb)^(1/m)
-    a = 1.0 / m
-    tw_pl = k_hb * ((q_target * (a + 3.0) / (np.pi * (radius ** 3))) ** m)
-    dp_hi = dp_yield + (2.0 * length / radius) * (tw_pl + tau_y + 1.0)
-    while float(herschel_bulkley_capillary_flow(dp_hi, tau_y, k_hb, m, radius, length)) < q_target:
-        dp_hi *= 2.0
 
-    dp_sol = brentq(
-        lambda dp: float(herschel_bulkley_capillary_flow(dp, tau_y, k_hb, m, radius, length)) - q_target,
-        dp_yield,
-        dp_hi,
-        xtol=1e-13,
-        rtol=1e-13,
-    )
-    return sign * float(dp_sol)
+    def _inv_one(q_val: float) -> float:
+        if q_val == 0.0:
+            return 0.0
+        sign = 1.0 if q_val > 0 else -1.0
+        q_target = abs(q_val)
+        dp_yield = 2.0 * length * tau_y / radius
+        a = 1.0 / m
+        tw_pl = k_hb * ((q_target * (a + 3.0) / (np.pi * (radius ** 3))) ** m)
+        tw_step = max(1.1 * tw_pl + tau_y, 1.0e-12 * max(tau_y, tw_pl), 1.0e-300)
+        dp_hi = dp_yield + (2.0 * length / radius) * tw_step
+        while float(herschel_bulkley_capillary_flow(dp_hi, tau_y, k_hb, m, radius, length)) < q_target:
+            dp_hi *= 2.0
+
+        xtol_scaled = 1.0e-13 * max(dp_yield, dp_hi, 1.0e-300)
+        dp_sol = brentq(
+            lambda dp: float(herschel_bulkley_capillary_flow(dp, tau_y, k_hb, m, radius, length)) - q_target,
+            dp_yield,
+            dp_hi,
+            xtol=xtol_scaled,
+            rtol=1.0e-13,
+        )
+        return sign * float(dp_sol)
+
+    q_arr = np.asarray(q, dtype=float)
+    if q_arr.ndim == 0:
+        return _inv_one(float(q_arr))
+    out = np.array([_inv_one(float(v)) for v in q_arr.ravel()], dtype=float).reshape(q_arr.shape)
+    return _as_num(out)
+
+
+def bingham_number(
+    tau_y: float,
+    k_hb: float,
+    m: float,
+    u_mean: ArrayLike,
+    radius: float,
+):
+    """Dimensionless Bingham / Oldroyd number ``Bn = tau_y / (k_hb * (u_mean / radius)^m)``."""
+    if tau_y < 0 or k_hb <= 0 or m <= 0 or radius <= 0:
+        raise ValueError("Require tau_y >= 0 and k_hb, m, radius > 0.")
+    u_arr = np.asarray(u_mean, dtype=float)
+    if np.any(u_arr <= 0):
+        raise ValueError("Characteristic mean velocity u_mean must be strictly positive.")
+    return _as_num(tau_y / (k_hb * ((u_arr / radius) ** m)))
+
+
+def papanastasiou_capillary_profile(
+    delta_p: float,
+    tau_y: float,
+    k_hb: float,
+    m: float,
+    radius: float,
+    length: float,
+    *,
+    n_cells: int = 128,
+    reg_rate: float = 1.0e-3,
+    tol: float = 1.0e-12,
+    max_iter: int = 80,
+) -> dict[str, Any]:
+    """Solve the 1D radial Conservative Finite-Volume Herschel-Bulkley PDE via Papanastasiou regularisation.
+
+    Discretizes ``(1/r) d(r tau_{rz})/dr = -delta_p / length`` on a uniform fixed
+    grid ``r_i = i * h`` (``i = 0, ..., n_cells``, ``h = radius / n_cells``) with
+    ``du_z/dr(0) = 0`` and ``u_z(radius) = 0`` WITHOUT tracking or inputting the
+    plug radius ``r_plug``. Uses the Papanastasiou (1987) exponential yield-stress
+    regularisation coupled with Carreau-Bercovier zero-rate regularisation at
+    shear-rate scale ``reg_rate = 1 / t_reg > 0``:
+
+        tau_reg(g) = k_hb * (g^2 + reg_rate^2)^((m - 1)/2) * g
+                     + tau_y * sgn(g) * (1 - exp(-|g| / reg_rate)).
+
+    Solved to machine precision by damped Newton-Raphson with exact tridiagonal
+    Jacobian ``scipy.linalg.solve_banded``.
+    """
+    from scipy.linalg import solve_banded
+
+    if tau_y < 0 or k_hb <= 0 or m <= 0 or radius <= 0 or length <= 0 or n_cells < 4 or reg_rate <= 0:
+        raise ValueError("Invalid parameters for Papanastasiou FVM capillary PDE solver.")
+
+    r_nodes = np.linspace(0.0, radius, n_cells + 1)
+    h = radius / n_cells
+    r_half = 0.5 * (r_nodes[:-1] + r_nodes[1:])
+    dp_val = float(delta_p)
+    if dp_val == 0.0:
+        return {
+            "r": r_nodes,
+            "u_z": np.zeros_like(r_nodes),
+            "gamma_dot_mid": np.zeros_like(r_half),
+            "r_mid": r_half,
+            "q": 0.0,
+            "n_iter": 0,
+            "residual_inf": 0.0,
+        }
+
+    sign = 1.0 if dp_val > 0 else -1.0
+    dp_abs = abs(dp_val)
+    # Exact conservative radial force source on control volumes [0, r_{1/2}] and [r_{i-1/2}, r_{i+1/2}]
+    rhs = np.empty(n_cells, dtype=float)
+    rhs[0] = (dp_abs / (2.0 * length)) * (r_half[0] ** 2)
+    rhs[1:] = (dp_abs / (2.0 * length)) * ((r_half[1:] ** 2) - (r_half[:-1] ** 2))
+
+    # Smooth initial guess and geometric homotopy continuation in reg_rate (Papanastasiou 1987):
+    # stepping from a mild regularisation scale down to target reg_rate keeps every stage
+    # inside Newton-Raphson's quadratic convergence basin even for stiff M_reg >= 10^6.
+    tw = dp_abs * radius / (2.0 * length)
+    gd_scale = max(float((tw / k_hb) ** (1.0 / m)), reg_rate, 1.0e-12)
+    u0_scale = (radius / (1.0 / m + 1.0)) * gd_scale
+    u = u0_scale * (1.0 - ((r_nodes[:-1] / radius) ** (1.0 / m + 1.0)))
+
+    reg_start = max(reg_rate, 0.05 * gd_scale)
+    if reg_start > reg_rate * 1.5:
+        n_stages = max(2, int(np.ceil(np.log10(reg_start / reg_rate) * 1.5)) + 1)
+        reg_schedule = np.geomspace(reg_start, reg_rate, n_stages)
+    else:
+        reg_schedule = np.array([reg_rate], dtype=float)
+
+    def _tau_and_deriv(g: np.ndarray, reg_cur: float) -> tuple[np.ndarray, np.ndarray]:
+        g2 = g * g + reg_cur * reg_cur
+        pl_visc = k_hb * (g2 ** (0.5 * (m - 1.0)))
+        tau_pl = pl_visc * g
+        dtau_pl = k_hb * (g2 ** (0.5 * (m - 3.0))) * (m * g * g + reg_cur * reg_cur)
+        abs_g = np.abs(g)
+        scaled = np.minimum(abs_g / reg_cur, 700.0)
+        tau_yp = tau_y * np.sign(g) * (-np.expm1(-scaled))
+        dtau_yp = (tau_y / reg_cur) * np.exp(-scaled)
+        return tau_pl + tau_yp, dtau_pl + dtau_yp
+
+    def _residual_and_jac(u_vec: np.ndarray, reg_cur: float) -> tuple[np.ndarray, np.ndarray]:
+        u_ext = np.empty(n_cells + 1, dtype=float)
+        u_ext[:-1] = u_vec
+        u_ext[-1] = 0.0
+        g_mid = (u_ext[:-1] - u_ext[1:]) / h
+        tau_m, dtau_m = _tau_and_deriv(g_mid, reg_cur)
+        flux = r_half * tau_m
+        res = np.empty(n_cells, dtype=float)
+        res[0] = flux[0] - rhs[0]
+        res[1:] = flux[1:] - flux[:-1] - rhs[1:]
+
+        c_mid = r_half * dtau_m / h
+        ab = np.zeros((3, n_cells), dtype=float)
+        ab[1, 0] = c_mid[0]
+        ab[1, 1:] = c_mid[1:] + c_mid[:-1]
+        ab[0, 1:] = -c_mid[:-1]
+        ab[2, :-1] = -c_mid[:-1]
+        return res, ab
+
+    tau_scale = max(float(radius * tw), 1.0e-300)
+    total_it = 0
+    res_inf = np.inf
+    for idx_st, reg_cur in enumerate(reg_schedule):
+        stage_tol = tol if idx_st == len(reg_schedule) - 1 else max(tol * 100.0, 1.0e-8)
+        res, ab = _residual_and_jac(u, float(reg_cur))
+        res_inf = float(np.max(np.abs(res))) / tau_scale
+        st_it = 0
+        while res_inf > stage_tol and st_it < max_iter:
+            du = solve_banded((1, 1), ab, -res)
+            norm0 = float(np.linalg.norm(res))
+            alpha = 1.0
+            while alpha >= 1.0e-8:
+                u_try = u + alpha * du
+                res_try, ab_try = _residual_and_jac(u_try, float(reg_cur))
+                if float(np.linalg.norm(res_try)) < norm0:
+                    u, res, ab = u_try, res_try, ab_try
+                    break
+                alpha *= 0.5
+            else:
+                u = u + alpha * du
+                res, ab = _residual_and_jac(u, float(reg_cur))
+            st_it += 1
+            total_it += 1
+            res_inf = float(np.max(np.abs(res))) / tau_scale
+    n_it = total_it
+
+    u_full = np.zeros(n_cells + 1, dtype=float)
+    u_full[:-1] = sign * u
+    gd_mid = np.abs(u_full[:-1] - u_full[1:]) / h
+    integrand = u_full * r_nodes
+    q_fvm = float(2.0 * np.pi * h * (0.5 * integrand[0] + np.sum(integrand[1:-1]) + 0.5 * integrand[-1]))
+    return {
+        "r": r_nodes,
+        "u_z": u_full,
+        "gamma_dot_mid": gd_mid,
+        "r_mid": r_half,
+        "q": q_fvm,
+        "n_iter": n_it,
+        "residual_inf": res_inf,
+    }
 
 
 def fit_herschel_bulkley_capillary(
@@ -652,30 +848,30 @@ def fit_herschel_bulkley_capillary(
     q_m3 = np.asarray(q_cm3_s, dtype=float) * CM3_S_TO_M3_S
     r_m = 0.5 * np.asarray(d_cm, dtype=float) * 1.0e-2
     l_m = np.asarray(l_cm, dtype=float) * 1.0e-2
-    if np.any(p_pa <= 0) or np.any(q_m3 <= 0):
-        raise ValueError("Require positive pressures and flow rates.")
+    min_pts = 2 if fix_tau_y_pa is not None else 3
+    if p_pa.shape != q_m3.shape or p_pa.ndim != 1 or p_pa.size < min_pts:
+        raise ValueError(f"P_gf_cm2 and q_cm3_s must be 1D arrays of equal length >= {min_pts}.")
+    if g <= 0 or np.any(p_pa <= 0) or np.any(q_m3 <= 0) or np.any(r_m <= 0) or np.any(l_m <= 0):
+        raise ValueError("Require positive pressures, flow rates, capillary dimensions, and gravity.")
     if r_m.ndim == 0:
         r_m = np.full_like(p_pa, float(r_m))
     if l_m.ndim == 0:
         l_m = np.full_like(p_pa, float(l_m))
+    if r_m.shape != p_pa.shape or l_m.shape != p_pa.shape:
+        raise ValueError("d_cm and l_cm must be scalars or 1D arrays matching P_gf_cm2.")
 
     tau_w_min = float(np.min(p_pa * r_m / (2.0 * l_m)))
     ln_q_obs = np.log(q_m3)
 
     def _model_q(tau_y: float, k_hb: float, m: float) -> np.ndarray:
-        out = np.empty_like(q_m3)
-        for idx in range(p_pa.size):
-            out[idx] = float(
-                herschel_bulkley_capillary_flow(p_pa[idx], tau_y, k_hb, m, float(r_m[idx]), float(l_m[idx]))
-            )
-        return out
+        return np.asarray(herschel_bulkley_capillary_flow(p_pa, tau_y, k_hb, m, r_m, l_m), dtype=float)
 
     # Initial power-law estimate from W-R nominal wall stress vs apparent shear rate
     tw_all = p_pa * r_m / (2.0 * l_m)
     gd_nom = (4.0 * q_m3) / (np.pi * (r_m ** 3))
     m0, ln_k0 = np.polyfit(np.log(gd_nom), np.log(tw_all), 1)
     m0 = float(np.clip(m0, 0.25, 1.2))
-    k0 = float(np.exp(ln_k0))
+    lnk_center = float(ln_k0)
 
     if fix_tau_y_pa is not None:
         if fix_tau_y_pa < 0 or fix_tau_y_pa >= tau_w_min:
@@ -688,8 +884,8 @@ def fit_herschel_bulkley_capillary(
 
         sol = least_squares(
             _res_fixed,
-            x0=np.array([np.log(k0), m0]),
-            bounds=([-20.0, 0.15], [20.0, 2.0]),
+            x0=np.array([lnk_center, m0]),
+            bounds=([lnk_center - 25.0, 0.15], [lnk_center + 25.0, 2.0]),
             ftol=1e-12,
             xtol=1e-12,
             gtol=1e-12,
@@ -698,6 +894,8 @@ def fit_herschel_bulkley_capillary(
         k_hat = float(np.exp(sol.x[0]))
         m_hat = float(sol.x[1])
     else:
+        ty_upper = (1.0 - 1.0e-7) * tau_w_min
+
         def _res_free(theta: np.ndarray) -> np.ndarray:
             ty_val, k_hb, m_val = float(theta[0]), float(np.exp(theta[1])), float(theta[2])
             qm = _model_q(ty_val, k_hb, m_val)
@@ -705,8 +903,8 @@ def fit_herschel_bulkley_capillary(
 
         sol = least_squares(
             _res_free,
-            x0=np.array([0.05 * tau_w_min, np.log(k0), m0]),
-            bounds=([0.0, -20.0, 0.15], [0.95 * tau_w_min, 20.0, 2.0]),
+            x0=np.array([0.05 * tau_w_min, lnk_center, m0]),
+            bounds=([0.0, lnk_center - 25.0, 0.15], [ty_upper, lnk_center + 25.0, 2.0]),
             ftol=1e-12,
             xtol=1e-12,
             gtol=1e-12,

@@ -12,6 +12,7 @@ from .capillary import (
     apparent_viscosity_poise,
     apparent_wall_shear_rate,
     bingham_high_pressure_fit,
+    bingham_number,
     buckingham_reiner_flow,
     buckingham_reiner_tangent_ratio,
     dryden_power_law_parameters,
@@ -25,6 +26,7 @@ from .capillary import (
     herschel_bulkley_pressure_for_flow,
     herschel_bulkley_velocity_profile,
     instrument_constants,
+    papanastasiou_capillary_profile,
     wall_shear_stress_dyn_cm2,
     wall_shear_stress_pa,
     weissenberg_rabinowitsch_shear_rate,
@@ -60,7 +62,7 @@ from .units import (
     poise_to_pa_s,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "__version__",
@@ -74,6 +76,7 @@ __all__ = [
     "apparent_viscosity_poise",
     "apparent_wall_shear_rate",
     "bingham_high_pressure_fit",
+    "bingham_number",
     "buckingham_reiner_flow",
     "buckingham_reiner_tangent_ratio",
     "cm3_s_to_m3_s",
@@ -105,6 +108,7 @@ __all__ = [
     "pa_s_to_poise",
     "pa_to_dyn_cm2",
     "pa_to_gf_cm2",
+    "papanastasiou_capillary_profile",
     "plotting",
     "poise_to_pa_s",
     "wall_shear_stress_dyn_cm2",

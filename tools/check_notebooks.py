@@ -1,14 +1,20 @@
-"""Audit all chapter and solution notebooks for Learning by Computing compliance.
+"""Audit all chapter and solution notebooks for Learning by Computing & GitHub CommonMark compliance.
 
 Checks:
 1. Required pedagogical sections on chapters (Learning Objectives, Physical Principles,
-   Inside the Algorithm, Exercises) and >= 2 code cells.
+   Inside the Algorithm, Self-Check, Exercises) and >= 2 code cells.
 2. Non-vacuous quantitative `assert ` statements in every chapter and solution.
 3. Calm academic tone: zero exclamation marks `!` (excluding `!=` and `\\!`) and zero
    promotional hype words.
-4. Stored execution integrity: every code cell has `execution_count`, zero saved error
+4. GitHub `.ipynb` CommonMark + MathJax / KaTeX rendering safety:
+   - Zero `[)\\]}]_` patterns (`)_`, `}_`, `]_`) inside `$...$` or `$$...$$` (which CommonMark §6.2
+     parses as left-flanking `<em>` across `$` boundaries on GitHub's native `.ipynb` viewer).
+   - Full `MarkdownIt("commonmark")` parse check (when `markdown_it` is installed) verifying
+     zero `<em>` / `<strong>` tags inside math spans and zero `$` inside `<em>...</em>`.
+   - Zero raw Unicode en-dashes or em-dashes (`\u2013`, `\u2014`) inside `$...$` or `$$...$$`.
+5. Stored execution integrity: every code cell has `execution_count`, zero saved error
    or stderr outputs, and every chapter AND solution renders >= 1 inline PNG figure.
-5. Optional `--extract-pngs <dir>` dumps every embedded PNG for visual inspection.
+6. Optional `--extract-pngs <dir>` dumps every embedded PNG for visual inspection.
 """
 from __future__ import annotations
 
@@ -25,6 +31,7 @@ REQUIRED_SECTIONS = (
     "Learning Objectives",
     "Physical Principles",
     "Inside the Algorithm",
+    "Self-Check",
     "Exercises",
 )
 
@@ -39,10 +46,57 @@ PROMOTIONAL_PATTERNS = (
     r"\bbreathtaking\b",
 )
 
+_FENCE_RE = re.compile(r"```.*?```", flags=re.DOTALL)
+_CODE_SPAN_RE = re.compile(r"`[^`\n]+`")
+_MATH_SPAN_RE = re.compile(r"\$\$(.+?)\$\$|\$(?!\s)(.+?)(?<!\s)\$", flags=re.DOTALL)
+
 
 def _src(cell: dict) -> str:
     s = cell.get("source", "")
     return "".join(s) if isinstance(s, list) else str(s)
+
+
+def _check_markdown_math_safety(cells: list[dict]) -> list[str]:
+    issues: list[str] = []
+    try:
+        from markdown_it import MarkdownIt
+
+        md_parser = MarkdownIt("commonmark")
+    except Exception:
+        md_parser = None
+
+    for idx, cell in enumerate(cells, start=1):
+        if cell.get("cell_type") != "markdown":
+            continue
+        raw = _src(cell)
+        stripped = _CODE_SPAN_RE.sub("CODE", _FENCE_RE.sub("", raw))
+        for m in _MATH_SPAN_RE.finditer(stripped):
+            body = m.group(1) if m.group(1) is not None else m.group(2)
+            snippet = m.group(0).strip().replace("\n", " ")[:80]
+            if re.search(r"[)\]}]_", body):
+                issues.append(
+                    f"Markdown cell {idx} has CommonMark emphasis hazard `)_`/`}}_` in math: {snippet!r}"
+                )
+            if re.search(r"[\u2013\u2014]", body):
+                issues.append(
+                    f"Markdown cell {idx} has raw Unicode dash inside math mode: {snippet!r}"
+                )
+
+        if md_parser is not None:
+            html = md_parser.render(raw)
+            html_no_code = re.sub(r"<(code|pre)\b[^>]*>.*?</\1>", "", html, flags=re.DOTALL)
+            for em_m in re.finditer(r"<em>(.*?)</em>", html_no_code, flags=re.DOTALL):
+                if "$" in em_m.group(1):
+                    frag = em_m.group(0).replace("\n", " ")[:90]
+                    issues.append(f"Markdown cell {idx} CommonMark `<em>` corrupts `$` math: {frag!r}")
+                    break
+            for math_m in _MATH_SPAN_RE.finditer(html_no_code):
+                mbody = math_m.group(1) if math_m.group(1) is not None else math_m.group(2)
+                if "<em>" in mbody or "</em>" in mbody:
+                    frag = math_m.group(0).replace("\n", " ")[:90]
+                    issues.append(f"Markdown cell {idx} CommonMark injected `<em>` inside math: {frag!r}")
+                    break
+    return issues
 
 
 def audit_notebook(nb_path: pathlib.Path, *, extract_dir: pathlib.Path | None = None) -> list[str]:
@@ -76,6 +130,8 @@ def audit_notebook(nb_path: pathlib.Path, *, extract_dir: pathlib.Path | None = 
         if m:
             issues.append(f"Found promotional phrasing {m.group(0)!r}")
 
+    issues.extend(_check_markdown_math_safety(cells))
+
     png_count = 0
     for idx, c in enumerate(code_cells, start=1):
         src_txt = _src(c).strip()
@@ -107,21 +163,29 @@ def audit_notebook(nb_path: pathlib.Path, *, extract_dir: pathlib.Path | None = 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extract-pngs", type=pathlib.Path, default=None, help="Directory to dump embedded PNGs.")
+    parser.add_argument(
+        "--root",
+        type=pathlib.Path,
+        default=ROOT,
+        help="Root directory containing notebooks/ and solutions/.",
+    )
     args = parser.parse_args()
 
-    targets = sorted((ROOT / "notebooks").glob("*.ipynb")) + sorted((ROOT / "solutions").glob("*.ipynb"))
-    if len(targets) != 10:
-        print(f"Expected 10 notebooks (5 chapters + 5 solutions), found {len(targets)}.", file=sys.stderr)
+    base = args.root.resolve()
+    targets = sorted((base / "notebooks").glob("*.ipynb")) + sorted((base / "solutions").glob("*.ipynb"))
+    if len(targets) != 12:
+        print(f"Expected 12 notebooks (6 chapters + 6 solutions), found {len(targets)}.", file=sys.stderr)
         return 1
 
     all_ok = True
     for nb_path in targets:
         issues = audit_notebook(nb_path, extract_dir=args.extract_pngs)
-        rel = nb_path.relative_to(ROOT)
+        rel = nb_path.relative_to(base)
         if issues:
             all_ok = False
-            for iss in issues:
-                print(f"[FAIL] {rel}: {iss}", file=sys.stderr)
+            print(f"[FAIL] {rel}:", file=sys.stderr)
+            for item in issues:
+                print(f"  - {item}", file=sys.stderr)
         else:
             print(f"[PASS] {rel}")
 

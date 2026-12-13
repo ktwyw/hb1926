@@ -129,6 +129,29 @@ def run_validation() -> tuple[list[CheckResult], str]:
         )
     )
 
+    # 1F. Papanastasiou (1987) 1D radial Conservative Finite-Volume PDE regularisation convergence
+    ex_prof_pde = hb1926.herschel_bulkley_velocity_profile(
+        np.linspace(0.0, r_m, 513), 3200.0, 2.2, 0.85, 0.72, r_m, l_m
+    )
+    pde_errs = []
+    for reg_val in (0.1, 0.01, 0.001):
+        pde_sol = hb1926.papanastasiou_capillary_profile(
+            3200.0, 2.2, 0.85, 0.72, r_m, l_m, n_cells=512, reg_rate=reg_val
+        )
+        linf_u = float(np.max(np.abs(pde_sol["u_z"] - ex_prof_pde["u_z"]))) / float(ex_prof_pde["u_plug"])
+        pde_errs.append(linf_u)
+    p_reg = float(np.log10(pde_errs[0] / pde_errs[2]) / 2.0)
+    checks.append(
+        CheckResult(
+            1,
+            "Papanastasiou FVM PDE plug-capturing convergence (`reg_rate = 1e-1..1e-3`)",
+            "order p; Linf err at `1e-3`",
+            f"p={p_reg:.3f}; err={pde_errs[-1]:.2e}",
+            "p in [0.90, 1.15] & err < 2e-4",
+            0.90 <= p_reg <= 1.15 and pde_errs[-1] < 2.0e-4,
+        )
+    )
+
     # -----------------------------------------------------------------------
     # TIER 2: Synthetic Multi-Capillary Inverse Recovery & W-R Reconstruction
     # -----------------------------------------------------------------------
@@ -320,14 +343,54 @@ def run_validation() -> tuple[list[CheckResult], str]:
         )
     )
 
+    # 3E. Table I gravity efflux (0.204-0.793 %) vs Table IV Ostwald power-law constants
+    t1 = hb1926.load_table1(as_dataframe=False)
+    rho_bz, mu_bz = 0.868, 0.00562
+    t1_errs = []
+    for vc, src_lbl, h0_cm in (
+        ("O1", "Herschel and Bulkley, Ostwald No. 1", 14.8),
+        ("O2", "Herschel and Bulkley, Ostwald No. 2", 12.8),
+    ):
+        vd = visc[vc]
+        d_v, l_v, q_v, d4l_v = (
+            float(vd["d_cm"]),
+            float(vd["l_cm"]),
+            float(vd["Q_cm3"]),
+            float(vd["d4_over_l_cm3_printed"]),
+        )
+        c_inst, b_inst = hb1926.instrument_constants(d_v, l_v, q_v, g=hb1926.G_HB1926)
+        aq = c_inst * h0_cm * rho_bz
+        t_bz = (mu_bz + float(np.sqrt(mu_bz ** 2 + 4.0 * aq * b_inst * rho_bz))) / (2.0 * aq)
+        p_head = h0_cm * rho_bz
+        for r1 in t1:
+            if r1["source"] == src_lbl and float(r1["rubber_pct"]) < 0.85:
+                c_pct = float(r1["rubber_pct"])
+                r4 = next(
+                    r for r in t4 if r["viscometer"] == vc and abs(float(r["conc_pct"]) - c_pct) < 1e-4
+                )
+                t_pred = q_v * float(r4["I"]) / (d4l_v * (p_head ** float(r4["n"])))
+                rel_pred = t_pred / t_bz
+                t1_errs.append(abs(rel_pred / float(r1["relative_time_of_flow"]) - 1.0))
+    med_t1_err = float(np.median(t1_errs))
+    checks.append(
+        CheckResult(
+            3,
+            "Table I Ostwald gravity efflux (`0.204-0.793 %`) vs Table IV (`O1, O2`)",
+            "median rel. discrepancy",
+            f"{100.0 * med_t1_err:.2f} %",
+            "< 3.5 %",
+            med_t1_err < 0.035,
+        )
+    )
+
     lines = [
-        "# Stratified Validation Report — `hb1926` (`v1.0.0`)",
+        "# Stratified Validation Report — `hb1926` (`v1.1.0`)",
         "",
-        "Generated deterministically by [`docs/validate.py`](validate.py). Every solver in [`hb1926`](../hb1926/) is verified across three independent tiers:",
+        "Generated deterministically by [`docs/validate.py`](https://github.com/ktwyw/hb1926/blob/main/docs/validate.py). Every solver in [`hb1926/`](https://github.com/ktwyw/hb1926/tree/main/hb1926) is verified across three independent tiers:",
         "",
-        "1. **Tier 1 — Exact Analytical Identities & Numerical Grid Convergence:** Closed-form Herschel–Bulkley capillary theory tested against Hagen–Poiseuille (`tau_y = 0, m = 1`), Buckingham–Reiner (`tau_y > 0, m = 1`), Dryden's 1926 Eq. (9a) (`tau_y = 0, m = 1/n`), 64-point Gauss–Legendre radial quadrature, and second-order $O(h^2)$ radial ODE refinement (`N = 32, 128, 512`).",
+        "1. **Tier 1 — Exact Analytical Identities, Quadrature & PDE Convergence:** Closed-form Herschel–Bulkley capillary theory tested against Hagen–Poiseuille (`tau_y = 0, m = 1`), Buckingham–Reiner (`tau_y > 0, m = 1`), Dryden's 1926 Eq. (9a) (`tau_y = 0, m = 1/n`), 64-point regularised Gauss–Legendre radial quadrature, second-order $O(h^2)$ radial ODE refinement (`N = 32, 128, 512`), and fixed-mesh Papanastasiou (1987) Conservative Finite-Volume PDE regularisation convergence (`reg_rate = 1e-1..1e-3`).",
         "2. **Tier 2 — Synthetic Inverse Parameter & Shear-Rate Recovery:** Multi-capillary nonlinear parameter recovery of $(\\tau_y, K_{\\mathrm{HB}}, m)$ across wide (`B3`) and narrow (`B2`) tubes and model-free Weissenberg–Rabinowitsch wall shear-rate reconstruction.",
-        "3. **Tier 3 — 1926 Primary-Source Cross-Verification:** Complete consistency audit of Herschel & Bulkley's printed Tables II, III (`113` flow–pressure points), and IV (`22` fitted rows), Dryden's $(L/d)^{n-1}$ aspect-ratio collapse (`O1, O2, B3, B2`, including `< 0.6 %` spread across `O1/O2/B3` at $c \\approx 0.59\\%$ and $13.70\\% \\to 0.90\\%$ / $3.46\\%$ reduction on `B3` vs `B2` at $c \\approx 0.69\\%$), and the ASTM Closure $R = OE/OF$ ratios.",
+        "3. **Tier 3 — 1926 Primary-Source Cross-Verification:** Complete consistency audit of Herschel & Bulkley's printed Tables I (`31` gravity efflux rows), II (`4` viscometers), III (`113` flow–pressure points), and IV (`22` fitted rows), Dryden's $(L/d)^{n-1}$ aspect-ratio collapse (`O1, O2, B3, B2`, including `< 0.6 %` spread across `O1/O2/B3` at $c \\approx 0.59\\%$ and $13.70\\% \\to 3.46\\%$ relative gap reduction on `B2` vs `B3` at $c \\approx 0.69\\%$), and the ASTM Closure $R = OE/OF$ ratios.",
         "",
         "| Tier | Verification Gate | Metric | Observed | Pass Criterion | Status |",
         "|:--:|:--|:--|:--|:--|:--:|",

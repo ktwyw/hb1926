@@ -102,6 +102,52 @@ def test_coherent_unit_scale_invariance_cgs_vs_si():
     assert hb1926.cm3_s_to_m3_s(q_cgs) == pytest.approx(q_si, rel=1e-14)
 
 
+def test_pressure_inversion_extreme_scale_invariance_c2():
+    # C2 guard: herschel_bulkley_pressure_for_flow must remain scale-invariant across 27 decades
+    for scale in (1.0e-12, 1.0e-6, 1.0, 1.0e6, 1.0e12):
+        dp = 3200.0 * scale
+        ty = 2.2 * scale
+        khb = 0.85 * scale
+        m = 0.72
+        r_val, l_val = 5.0e-4, 0.12
+        q_val = hb1926.herschel_bulkley_capillary_flow(dp, ty, khb, m, r_val, l_val)
+        dp_rec = hb1926.herschel_bulkley_pressure_for_flow(q_val, ty, khb, m, r_val, l_val)
+        assert dp_rec == pytest.approx(dp, rel=1e-12)
+        dp_neg = hb1926.herschel_bulkley_pressure_for_flow(-q_val, ty, khb, m, r_val, l_val)
+        assert dp_neg == pytest.approx(-dp, rel=1e-12)
+
+
+def test_papanastasiou_fvm_pde_convergence_and_bingham_number():
+    dp, ty, khb, m, r_m, l_m = 3200.0, 2.2, 0.85, 0.72, 5.0e-4, 0.12
+    q_ex = float(hb1926.herschel_bulkley_capillary_flow(dp, ty, khb, m, r_m, l_m))
+    fvm = hb1926.papanastasiou_capillary_profile(dp, ty, khb, m, r_m, l_m, n_cells=256, reg_rate=1.0e-4)
+    ex_prof = hb1926.herschel_bulkley_velocity_profile(fvm["r"], dp, ty, khb, m, r_m, l_m)
+
+    assert fvm["residual_inf"] < 1.0e-10
+    assert fvm["n_iter"] > 0
+    assert fvm["q"] == pytest.approx(q_ex, rel=3.0e-4)
+    np.testing.assert_allclose(fvm["u_z"], ex_prof["u_z"], rtol=0.0, atol=3.0e-4 * ex_prof["u_plug"])
+
+    u_bar = q_ex / (np.pi * (r_m ** 2))
+    bn = float(hb1926.bingham_number(ty, khb, m, u_bar, r_m))
+    assert bn == pytest.approx(ty / (khb * ((u_bar / r_m) ** m)), rel=1e-14)
+
+    with pytest.raises(ValueError):
+        hb1926.herschel_bulkley_capillary_flow(dp, -0.1, khb, m, r_m, l_m)
+    with pytest.raises(ValueError):
+        hb1926.papanastasiou_capillary_profile(dp, ty, khb, m, r_m, l_m, n_cells=1)
+
+
+def test_notebooks_commonmark_math_and_pedagogy_checks():
+    from tools.check_notebooks import audit_notebook
+
+    nbs = sorted((ROOT / "notebooks").glob("*.ipynb")) + sorted((ROOT / "solutions").glob("*.ipynb"))
+    assert len(nbs) == 12
+    for nb in nbs:
+        errs = audit_notebook(nb)
+        assert not errs, f"{nb.name} failed checks: {errs}"
+
+
 def test_velocity_profile_plug_core_and_flux_integral_consistency():
     dp, tau_y, k_hb, m, r_m, l_m = 3600.0, 2.0, 0.80, 0.74, 5.0e-4, 0.12
     r_grid = np.linspace(0.0, r_m, 4001)

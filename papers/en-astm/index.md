@@ -65,6 +65,8 @@ The variation in apparent viscosity with the concentration of rubber solutions i
 :width: 90%
 
 Fig. 1.—Variation in Relative Time of Flow with the Concentration.
+
+[Tr.] Redrawn from Table I of the German paper (Fig. 1 there); the dotted curves of van Rossem are digitised from the 1926 print.
 :::
 
 <span class="pg">[624]</span>
@@ -86,6 +88,8 @@ $$
 :width: 90%
 
 Fig. 2.—Flow-Pressure Graphs, Bingham Viscometer No. 3. Numbers on lines show concentration.
+
+[Tr.] Redrawn from Table III of the German paper (Fig. 3 there); dashed lines are least-squares prolongations through the top four points of each curve.
 :::
 
 <span class="pg">[625]</span> When the rate of flow $q$ is plotted against the corrected pressure $P$, as given in Eq. 1, to obtain the usual flow-pressure diagram, $p$ is obtained as the intercept of the upper straight portion of the graph, prolonged, on the axis of abscissas. Stiffness is equal to the product of $\dfrac{P-p}{q}$, obtained graphically, the instrumental constant $C$ and the volume of the viscometer bulb, $qt$.
@@ -95,6 +99,8 @@ Fig. 2.—Flow-Pressure Graphs, Bingham Viscometer No. 3. Numbers on lines show 
 :width: 90%
 
 Fig. 3.—Change in Yield Shear Value with the Concentration.
+
+[Tr.] Redrawn from values digitised from the 1926 print (Fig. 4 of the German paper).
 :::
 
 It is believed that the mean effective diameter of capillary, $d$, for use in Eq. 2 may be obtained most accurately by means of flow tests. Values thus obtained are given in Table I.
@@ -110,6 +116,8 @@ The discrepancy in the values of yield shear value and of stiffness obtained wit
 :width: 90%
 
 Fig. 4.—Change in Stiffness and Mobility with the Concentration.
+
+[Tr.] Redrawn from values digitised from the 1926 print (Fig. 5 of the German paper), including the Bingham No. 3 stiffness point at 1.107 per cent ($S \approx 0.0895$) printed here on p. 626 and omitted from the German figure.
 :::
 
 Farrow and Lowe[^a12] in tests on starch pastes found that plotting the logarithm of the rate of flow against the logarithm of the pressure gave a straight line, so that:
@@ -124,7 +132,9 @@ $$
 :label: en-astm-fig5
 :width: 90%
 
-Fig. 5.—Logarithmic Flow-Pressure Graphs, Bingham Viscometers. Numbers on lines show concentration.[^tfig5]
+Fig. 5.—Logarithmic Flow-Pressure Graphs, Bingham Viscometers. Numbers on lines show concentration.
+
+[Tr.] Redrawn from Tables III and IV of the German paper (Fig. 6 there). The abscissa of the original ASTM figure is labelled “Log Pressure, lb. per sq. cm.”; the pressures are in grams per square centimetre, as everywhere else in the paper. The ordinates are printed as logarithms with negative characteristic ($\bar{1}.6$, $\bar{2}.8$, …), that is, ${-}0.4$, ${-}1.2$, … in modern notation. The four lines for Bingham No. 2 are labelled 0.399, 0.692, 1.004 and 1.19 per cent; the first two concentrations are named in the ASTM paper only on this figure.
 :::
 
 While Eq. 4 is helpful, it is not always applicable to plastic materials. It was pointed out by Green[^a13] and also by Porst and <span class="pg">[628]</span> Moskowitz[^a14] that sometimes the flow-pressure graph does not pass through the origin. This difficulty may be overcome by writing:
@@ -139,7 +149,9 @@ where $A$ must be found by trial so that a straight graph is obtained if the log
 :label: en-astm-fig6
 :width: 90%
 
-Fig. 6.—Change in $n$ and $I$ with the Concentration.[^tfig6]
+Fig. 6.—Change in $n$ and $I$ with the Concentration.
+
+[Tr.] Redrawn from Table IV of the German paper (Fig. 7 there, with upper-case $L$ on the axis of ordinates after Eq. 12); the original ASTM figure prints lower-case $l$ in place of $L$, matching Eq. 6.
 :::
 
 Taking into consideration the empirical nature of all available equations for plastic flow, it is convenient to write,
@@ -224,7 +236,5 @@ It should be noted that Eq. 6 has only been applied to rubber-benzene solutions 
 [^d4]: F. P. Hall, U. S. Bureau of Standards *Technologic Paper No. 234* (1923).
 [^d5]: P. K. Porter and W. A. Gruse, *Industrial and Engineering Chemistry*, Vol. 17, p. 953 (1925).
 [^d6]: E. C. Bingham and H. A. Murray, Jr., "A New Combined Viscometer and Plastometer," *Proceedings*, Am. Soc. Testing Mats., Vol. 23, Part II, p. 655 (1923).
-[^tfig5]: [Tr.] The abscissa of the original figure is labelled "Log Pressure, lb. per sq. cm."; the pressures are in grams per square centimetre, as everywhere else in the paper. The ordinates are printed as logarithms with negative characteristic ($\bar{1}.6$, $\bar{2}.8$, …), that is, $-0.4$, $-1.2$, … in modern notation. Two concentrations on Bingham No. 2 are labelled 0.692 and 0.399 per cent.
 [^tgp]: [Tr.] Printed "$(gp - A)$" with a lower-case $p$; from Eq. 5 the quantity meant is $(gP - A)$.
-[^tfig6]: [Tr.] Redrawn from Table IV of the German paper; the original ASTM figure prints lower-case $l$ in place of $L$ on the axis of ordinates, matching Eq. 6.
 [^tlo]: [Tr.] Printed "$L'O'$"; in Fig. 1(*d*) the straight line is labelled $L'Q'$.

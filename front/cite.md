@@ -83,14 +83,14 @@ title: How to cite
 
 ## Citing this edition
 
-> Y. Wang, *Herschel and Bulkley (1926): The English and German Papers, with Translations and Recomputations* (Version 1.0.0), open book and Python package, https://github.com/ktwyw/hb1926 (2026).
+> Y. Wang, *Herschel and Bulkley (1926): The English and German Papers, with Translations and Recomputations* (Version 1.1.0), open book and Python package, https://github.com/ktwyw/hb1926 (2026).
 
 ```bibtex
 @software{Wang2026hb1926,
   author  = {Wang, Yanwei},
   title   = {Herschel and Bulkley (1926): The English and German Papers, with Translations and Recomputations},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.1.0},
   url     = {https://github.com/ktwyw/hb1926}
 }
 ```

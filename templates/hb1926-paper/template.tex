@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[a4paper,textwidth=14.5cm,top=2.6cm,bottom=2.8cm]{geometry}
+\usepackage[a4paper,textwidth=14.5cm,top=2.5cm,bottom=2.5cm]{geometry}
 \usepackage{fontspec}
 \usepackage{unicode-math}
 [# if options.lang == "zh" #]
@@ -29,6 +29,9 @@
 \usepackage{longtable}
 \usepackage{xcolor}
 \usepackage{enumitem}
+[# if options.lang == "en" or not options.lang #]
+\setlist[enumerate]{itemsep=0pt,parsep=2pt,topsep=3pt}
+[# endif #]
 \usepackage{etoolbox}
 \AtBeginEnvironment{table}{\small}
 \AtBeginEnvironment{tabular}{\footnotesize\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.05}}

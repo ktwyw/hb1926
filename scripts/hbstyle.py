@@ -39,7 +39,7 @@ INSTR = {
                marker="o", mfc="white"),
     "O2": dict(label="Ostwald No. 2", color=COLORS["cerulean"], text="#2e7399",
                marker="x", mfc=COLORS["cerulean"]),
-    "B3": dict(label="Bingham No. 3", color=COLORS["crimson"], text=COLORS["crimson"],
+    "B3": dict(label="Bingham No. 3", color=COLORS["carmine"], text=COLORS["carmine"],
                marker="^", mfc="white"),
     "B2": dict(label="Bingham No. 2", color=COLORS["vermilion"], text="#b8443a",
                marker="s", mfc="white"),
@@ -120,9 +120,11 @@ def _register_fonts():
     if extra_dir and pathlib.Path(extra_dir).is_dir():
         for ext in ("*.otf", "*.ttf"):
             candidates.extend(str(p) for p in pathlib.Path(extra_dir).glob(ext))
-    wanted = ("texgyreschola", "freeserif")
+    wanted = ("texgyreschola", "freeserif", "notoserifcjk")
     for f in candidates:
         low = pathlib.Path(f).name.lower()
+        if "-vf." in low:
+            continue
         if any(w in low for w in wanted):
             try:
                 font_manager.fontManager.addfont(f)
@@ -134,14 +136,14 @@ def apply_style():
     avail = {f.name for f in font_manager.fontManager.ttflist}
     pref = {
         "en": ["TeX Gyre Schola", "DejaVu Serif"],
-        "zh": ["Noto Serif SC", "AR PL UMing CN", "SimSun", "Microsoft YaHei", "DejaVu Serif"],
+        "zh": ["Noto Serif CJK SC", "SimSun", "AR PL UMing CN", "Microsoft YaHei", "Noto Serif SC", "DejaVu Serif"],
         "ru": ["FreeSerif", "DejaVu Serif"],
         "kk": ["FreeSerif", "DejaVu Serif"],
     }[LANG]
     serif = [f for f in pref if f in avail] or ["DejaVu Serif"]
     math_pref = "TeX Gyre Schola" if LANG in ("en", "zh") else "FreeSerif"
     math_fam = math_pref if math_pref in avail else "DejaVu Serif"
-    math_rm = serif[0] if LANG == "zh" else math_fam
+    math_rm = math_fam
 
     mpl.rcParams.update({
         "font.family": "serif",

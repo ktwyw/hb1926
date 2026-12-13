@@ -11,7 +11,7 @@ The German version, translated by Walter Hensel, is not reproduced in this book;
 ## This book
 
 - Translations, notes, editorial text, redrawn figures and the transcribed data: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-- Code (figure scripts, table generator, notebooks' code): MIT licence.
+- Code (`hb1926/`, `lessons/`, `solution_lessons/`, `scripts/`, `tools/`, `tests/`, `docs/validate.py`, `templates/`, and the code cells of `notebooks/` and `solutions/`): MIT licence.
 
 ## Where to find the originals
 

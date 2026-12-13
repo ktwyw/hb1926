@@ -1,7 +1,7 @@
-"""Deterministic builder for the 5 Herschel & Bulkley (1926) chapters and 5 worked solutions.
+"""Deterministic builder for the 6 Herschel & Bulkley (1926) chapters and 6 worked solutions.
 
 Usage:
-    python tools/build_notebooks.py           # build all 10 .ipynb files (unexecuted)
+    python tools/build_notebooks.py           # build all 12 .ipynb files (unexecuted)
     python tools/build_notebooks.py --check   # verify .ipynb cell sources match generators
 """
 from __future__ import annotations
@@ -27,11 +27,16 @@ TARGETS: list[tuple[pathlib.Path, pathlib.Path]] = [
         ROOT / "lessons" / "05_herschel_bulkley_capillary_law.py",
         ROOT / "notebooks" / "05_herschel_bulkley_capillary_law.ipynb",
     ),
+    (
+        ROOT / "lessons" / "06_efflux_and_viscoplastic_pde.py",
+        ROOT / "notebooks" / "06_efflux_and_viscoplastic_pde.ipynb",
+    ),
     (ROOT / "solution_lessons" / "01_solutions.py", ROOT / "solutions" / "01_solutions.ipynb"),
     (ROOT / "solution_lessons" / "02_solutions.py", ROOT / "solutions" / "02_solutions.ipynb"),
     (ROOT / "solution_lessons" / "03_solutions.py", ROOT / "solutions" / "03_solutions.ipynb"),
     (ROOT / "solution_lessons" / "04_solutions.py", ROOT / "solutions" / "04_solutions.ipynb"),
     (ROOT / "solution_lessons" / "05_solutions.py", ROOT / "solutions" / "05_solutions.ipynb"),
+    (ROOT / "solution_lessons" / "06_solutions.py", ROOT / "solutions" / "06_solutions.ipynb"),
 ]
 
 

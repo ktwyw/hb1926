@@ -49,7 +49,7 @@ where
 
 -   $L$ = effective length of capillary, cm. = measured length + Couette correction. With long capillaries the Couette correction may be neglected.
 
--   $g$ = acceleration of gravity = 981 cm. per sec.{sup}`2`.[^tg]
+-   $g$ = acceleration of gravity[^tg] = 981 cm. per sec.{sup}`2`.
 
 -   $P_m$ = pressure in grams per sq. cm., calculated from the manometer reading.
 
@@ -165,7 +165,7 @@ Even if an apparatus could be devised in which all plastic substances behave as 
 
 If the tests are made with a capillary tube and the values of the rate of flow in c.c. per sec. are plotted against the pressure in grams per sq. cm., a curve is obtained which corresponds completely to the consistency of the material. The simplest case is represented by a true or viscous liquid, in which the rate of flow is proportional to the pressure. A straight line passing through the origin is then obtained on the flow-pressure diagram.
 
-According to Maxwell’s definition, flow of a plastic material does not begin until a certain pressure has been reached, and only at relatively high pressures does the rate of flow become proportional to the pressure in excess of the initial <span class="pg">[294]</span> pressure. From these fundamental ideas Bingham has developed a method of determining two constants of a plastic material, which he calls the yield shear value and the mobility.
+According to Maxwell’s definition, flow of a plastic material does not begin until a certain pressure has been reached, and only at relatively high pressures does the rate of flow become proportional to the pressure in excess of the initial pressure. From these <span class="pg">[294]</span> fundamental ideas Bingham has developed a method of determining two constants of a plastic material, which he calls the yield shear value and the mobility.
 
 At very low rates of flow a plastic material may give a curve which passes through the origin and shows little or no curvature. At sufficiently high rates of flow, however, the curve is more strongly curved, but shows an approximately straight upper portion. Since under these conditions no true initial pressure can be determined, Bingham uses for the calculation of the yield shear value, or shearing force at the walls of the capillary, a somewhat arbitrarily chosen pressure $p$, which is obtained by prolonging the straight upper portion of the curve to its intersection with the pressure axis. Then, if the force acting on the material is set equal to the resisting force at the walls of the capillary,
 
@@ -350,7 +350,7 @@ Fig. 6 was drawn from the values given in Table III and was used to obtain value
 
 Fig. 6.—Logarithmic flow-pressure curves, Bingham viscometers.
 
-[Tr.] Redrawn from Table III; Fig. 5 of the ASTM paper. Each line is labelled with its concentration in per cent. For 1.004 and 1.19 per cent in viscometer No. 2 the abscissas are $\log\,(P-K)$, with $K=10$ and 15 g. per sq. cm. from Table IV, as stated in the ASTM paper; elsewhere $K=0$. The lines are drawn with the slope $n$ and the constant $I$ of Table IV, through Eq. 12. Common logarithms are shown as plain numbers, where the original uses the bar notation ($\bar{1}.6$ for $-0.4$). The pressure unit of the ASTM figure, “lb. per sq. cm.,” is a misprint for g. per sq. cm.
+[Tr.] Redrawn from Table III; Fig. 5 of the ASTM paper. Each line is labelled with its concentration in per cent. For 1.004 and 1.19 per cent in viscometer No. 2 the abscissas are $\log\,(P-K)$, with $K=10$ and 15 g. per sq. cm. from Table IV, as stated in the ASTM paper; elsewhere $K=0$. The lines are drawn with the slope $n$ and the constant $I$ of Table IV, through Eq. 12. Common logarithms are shown as plain numbers, where the original uses the bar notation ($\bar{1}.6$ for ${-}0.4$). The pressure unit of the ASTM figure, “lb. per sq. cm.,” is a misprint for g. per sq. cm.
 :::
 
 :::{figure} ../../figures/en/kz_fig7.png

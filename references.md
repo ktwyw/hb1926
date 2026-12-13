@@ -40,8 +40,12 @@ As printed in the papers, in alphabetical order.
 Works cited in the `[Tr.]` editorial annotations, the `hb1926` computational rheology package, and the *Learning by Computing* chapters.
 
 - Buckingham, E., "On plastic flow through capillary tubes," *Proc. Am. Soc. Testing Mats.* **21**, 1154–1161 (1921).
+- de Waele, A., "Viscometry and plastometry," *J. Oil Colour Chem. Assoc.* **6**, 33–88 (1923).
+- Hagenbach, E., "Ueber die Bestimmung der Zähigkeit einer Flüssigkeit durch Ausfluss aus Röhren," *Ann. Phys. Chem.* **185**, 385–426 (1860), [doi:10.1002/andp.18601850302](https://doi.org/10.1002/andp.18601850302).
 - Herzog, R. O. and Weissenberg, K., "Zur Dispersion der mechanischen Eigenschaften in kolloiden Systemen," *Kolloid-Zeitschrift* **46**, 277–286 (1928), [doi:10.1007/BF01422714](https://doi.org/10.1007/BF01422714).
-- Josey, T., Wang, H. and Thompson, J. E., "Palette diagnostics for scientific visualization," *Nature* **636**, 635–639 (2024).
+- Josey, S. A., Meijers, A. J. S., Blaker, A. T., Grist, J. P., Mecking, J. and Ayres, H. C., "Record-low Antarctic sea ice in 2023 increased ocean heat loss and storms," *Nature* **636**, 635–639 (2024), [doi:10.1038/s41586-024-08368-y](https://doi.org/10.1038/s41586-024-08368-y) *(source of the 14-stop diverging colour palette used in the redrawn figures and notebooks)*.
+- Metzner, A. B. and Reed, J. C., "Flow of non-Newtonian fluids—correlation of the laminar, transition, and turbulent-flow regions," *AIChE J.* **1**, 434–440 (1955), [doi:10.1002/aic.690010409](https://doi.org/10.1002/aic.690010409).
 - Mooney, M., "Explicit formulas for slip and fluidity," *J. Rheol.* **2**, 210–222 (1931), [doi:10.1122/1.2116364](https://doi.org/10.1122/1.2116364).
+- Papanastasiou, T. C., "Flows of materials with yield," *J. Rheol.* **31**, 385–404 (1987), [doi:10.1122/1.549926](https://doi.org/10.1122/1.549926).
 - Rabinowitsch, B., "Über die Viskosität und Elastizität von Solen," *Z. phys. Chem. A* **145**, 1–26 (1929), [doi:10.1515/zpch-1929-14502](https://doi.org/10.1515/zpch-1929-14502).
 - Reiner, M., "Über die Strömung einer elastischen Flüssigkeit durch eine Kapillare," *Kolloid-Zeitschrift* **39**, 80–87 (1926), [doi:10.1007/BF01425357](https://doi.org/10.1007/BF01425357).

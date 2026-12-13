@@ -1,19 +1,20 @@
 """Worked Solutions for Chapter 01: Auditing the 1926 Tables and Graphical Regressions."""
 from __future__ import annotations
 
-from lessons._preamble import BOOTSTRAP_CELL, code, md
+from lessons._preamble import BOOTSTRAP_CELL, code, md, nav_header
 
 CELLS: list[tuple[str, str]] = [
     md(
-        r"""
+        nav_header(1, is_solution=True)
+        + r"""
+
 # Chapter 1 — Worked Solutions: Auditing the 1926 Tables and Graphical Regressions
 
-> **Back to chapter:** [1. Auditing the 1926 Tables and Graphical Regressions](../notebooks/01_tables_and_checks.ipynb)
-
-This notebook provides complete derivations, executed calculations, programmatic assertions, and diagnostic plots for the Chapter 1 exercises:
+Complete derivations, executed calculations, programmatic assertions, and diagnostic plots for all three Chapter 1 exercises:
 
 1. **Sensitivity of $I$ to two-decimal graphical slope rounding ($\Delta n$)** across the 10 Bingham series of Table III.
 2. **Hagenbach kinetic-energy pressure fraction $\Delta P_{\mathrm{ke}} / P$** across all `113` measurements in Table III.
+3. **Porst and Moskowitz's $5\ \mathrm{gf/cm^2}$ trial-$K$ scan on `B2, 1.190%`** comparing all `9` points against the upper `7` points ($P \ge 399.7\ \mathrm{gf/cm^2}$).
 """
     ),
     code(BOOTSTRAP_CELL),
@@ -21,7 +22,7 @@ This notebook provides complete derivations, executed calculations, programmatic
         r"""
 ## Exercise 1 Solution: Separating Slope-Rounding Leverage from Intercept Scatter in $I$
 
-From Eq. (12), $\log_{10} I = \log_{10}(d^4 / l) + n\,\overline{\log_{10}(P - K)} - \overline{\log_{10} q}$. Because $\overline{\log_{10}(P - K)} \approx 1.8\text{–}2.6$ across Table III, shifting $n$ by $\Delta n = n_{\mathrm{fit}} - n_{\mathrm{1926}}$ shifts $I$ by the leverage factor $10^{\Delta n\,\overline{\log_{10}(P - K)}}$, even when the line passes through the exact same centroid $(\bar{x}, \bar{y})$. Holding $n = n_{\mathrm{1926}}$ fixed isolates the pure vertical intercept offset.
+From Eq. (12), $\log_{10} I = \log_{10}(d^4 / l) + n\,\overline{\log_{10}(P - K)} - \overline{\log_{10} q}$. Because $\overline{\log_{10}(P - K)}$ lies between $1.8$ and $2.6$ across Table III, shifting $n$ by $\Delta n = n_{\mathrm{fit}} - n_{\mathrm{1926}}$ shifts $I$ by $10^{\Delta n\,\overline{\log_{10}(P - K)}}$ even when the line passes through the same centroid. Holding $n = n_{\mathrm{1926}}$ fixed isolates the pure vertical intercept offset.
 """
     ),
     code(
@@ -39,7 +40,6 @@ for _, r4 in t4[t4["viscometer"].isin(["B3", "B2"])].iterrows():
     p_arr, q_arr = sub["P_g_per_cm2"].to_numpy(float), sub["q_cm3_per_s"].to_numpy(float)
 
     wls = hb1926.fit_hb1926_loglog(p_arr, q_arr, d4l, K_gf_cm2=k1926, weights="q")
-    # Fixed-slope WLS intercept holding n = n_1926
     x = np.log10(p_arr - k1926)
     y = np.log10(q_arr)
     w = q_arr / np.sum(q_arr)
@@ -69,20 +69,15 @@ df_ex1
     ),
     md(
         r"""
-## Exercise 2 Solution: Hagenbach Kinetic-Energy Pressure Fraction Across All 113 Runs
+## Exercises 2 & 3 Solutions: Hagenbach Kinetic-Energy Fraction & Trial-$K$ Grid on `B2, 1.190%`
 
-Using $t = Q / q$ and Eqs. (3)–(5) at $g = 981\ \mathrm{cm/s^2}$ and $\rho = 0.868\ \mathrm{g/cm^3}$ (benzene at $30\ ^\circ\mathrm{C}$), the kinetic-energy pressure deduction is
-
-$$
-\Delta P_{\mathrm{ke}} = \frac{B\,\rho}{C\,t^2} = \frac{16\,m_{\mathrm{ke}}\,\rho\,q^2}{\pi^2 g\,d^4}.
-$$
-
-Notice that $Q$ and $L$ cancel completely from $\Delta P_{\mathrm{ke}}$: it depends only on $\rho q^2 / (g d^4)$.
+Using $t = Q / q$ and Eqs. (3)–(5) at $g = 981\ \mathrm{cm/s^2}$ and $\rho = 0.868\ \mathrm{g/cm^3}$ (benzene at $30\ ^\circ\mathrm{C}$), $\Delta P_{\mathrm{ke}} = B\rho / (C t^2) = 16 m_{\mathrm{ke}} \rho q^2 / (\pi^2 g d^4)$ reaches $4.23\%$ in `B3` and $3.86\%$ in `B2`, justifying Herschel and Bulkley's retention of the approximate viscous kinetic-energy correction on p. 294. Next, scanning $K \in \{0, 5, \dots, 25\}\ \mathrm{gf/cm^2}$ on `B2, 1.190%` confirms how $K = 15\ \mathrm{gf/cm^2}$ aligns the upper `7` points directly onto $n \approx 1.42$ and $I \approx 0.069$.
 """
     ),
     code(
         r"""
-rho_bz = 0.868  # g/cm^3 at 30 deg C
+# Exercise 2: Hagenbach kinetic-energy pressure fraction across all 113 runs
+rho_bz = 0.868
 ke_records = []
 for v in ("B3", "B2"):
     d_cm = float(t2.loc[v, "d_cm"])
@@ -115,16 +110,43 @@ print(f"Maximum kinetic-energy correction ΔP_ke / P: B3 = {max_b3:.2f}%, B2 = {
 assert 3.5 < max_b3 < 5.0
 assert 3.0 < max_b2 < 4.5
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.6))
+# Exercise 3: Porst & Moskowitz 5 gf/cm^2 trial-K scan on B2, 1.190% (all 9 pts vs upper 7 pts)
+sub_119 = t3[(t3["viscometer"] == "B2") & np.isclose(t3["conc_pct"], 1.190)].sort_values("P_g_per_cm2")
+d4l_b2 = float(t2.loc["B2", "d4_over_l_cm3_printed"])
+p9, q9 = sub_119["P_g_per_cm2"].to_numpy(float), sub_119["q_cm3_per_s"].to_numpy(float)
+p7, q7 = p9[2:], q9[2:]
+
+k_grid_rows = []
+for kt in (0.0, 5.0, 10.0, 15.0, 20.0, 25.0):
+    f9 = hb1926.fit_hb1926_loglog(p9, q9, d4l_b2, K_gf_cm2=kt)
+    f7 = hb1926.fit_hb1926_loglog(p7, q7, d4l_b2, K_gf_cm2=kt)
+    i7_fixed = float(d4l_b2 / (10.0 ** float(np.mean(np.log10(q7) - 1.42 * np.log10(p7 - kt)))))
+    k_grid_rows.append(
+        {
+            "Trial K (gf/cm^2)": int(kt),
+            "n (all 9 pts)": round(f9["n"], 3),
+            "I (all 9 pts)": round(f9["I"], 5),
+            "n (upper 7 pts)": round(f7["n"], 3),
+            "I (upper 7 pts)": round(f7["I"], 5),
+            "I (upper 7, n=1.42)": round(i7_fixed, 5),
+        }
+    )
+
+df_k_grid = pd.DataFrame(k_grid_rows).set_index("Trial K (gf/cm^2)")
+assert abs(float(df_k_grid.loc[15, "n (upper 7 pts)"]) - 1.42) < 0.015
+assert abs(float(df_k_grid.loc[15, "I (upper 7 pts)"]) - 0.06902) / 0.06902 < 0.06
+assert abs(float(df_k_grid.loc[15, "I (upper 7, n=1.42)"]) - 0.06902) / 0.06902 < 0.025
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.3, 3.6))
 y_idx = np.arange(len(df_ex1))
 ax1.axvline(0.0, color=INK, lw=0.9)
 ax1.plot(df_ex1["Free-n ΔI/I (%)"], y_idx - 0.14, "o", color=COLORS["cobalt"], mfc="white", label="Free slope $n$")
-ax1.plot(df_ex1["Fixed-n ΔI/I (%)"], y_idx + 0.14, "s", color=COLORS["crimson"], label="Fixed $n = n_{1926}$")
+ax1.plot(df_ex1["Fixed-n ΔI/I (%)"], y_idx + 0.14, "s", color=COLORS["carmine"], label="Fixed $n = n_{1926}$")
 ax1.set_yticks(y_idx, df_ex1.index)
 ax1.set_xlim(-16.5, 22.0)
 ax1.set_xlabel(r"Percentage difference $100\,(I_{\mathrm{fit}} / I_{\mathrm{1926}} - 1)$ (%)")
 ax1.set_title("(a) Slope-rounding leverage on $I$")
-ax1.legend(loc="lower right")
+ax1.legend(loc="upper right", fontsize=7.8)
 
 for v in ("B3", "B2"):
     sub_v = df_ke[df_ke["viscometer"] == v]
@@ -132,10 +154,12 @@ for v in ("B3", "B2"):
 ax2.set_xlabel(r"Flow rate $q$ ($\mathrm{cm^3/s}$)")
 ax2.set_ylabel(r"Kinetic-energy fraction $100\,\Delta P_{\mathrm{ke}} / P$ (%)")
 ax2.set_title("(b) Hagenbach correction across Table III")
-ax2.legend(loc="upper left")
+ax2.legend(loc="upper left", fontsize=7.8)
 
 fig.tight_layout()
 plt.show()
+
+df_k_grid
 """
     ),
 ]

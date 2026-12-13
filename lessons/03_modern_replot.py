@@ -1,26 +1,26 @@
 """Chapter 03: True Wall Shear Stress and Shear Rate via Weissenberg-Rabinowitsch-Mooney."""
 from __future__ import annotations
 
-from lessons._preamble import BOOTSTRAP_CELL, code, md
+from lessons._preamble import BOOTSTRAP_CELL, code, md, nav_header
 
 CELLS: list[tuple[str, str]] = [
     md(
-        r"""
+        nav_header(3, prereqs="Chapters 1–2, Leibniz differentiation of integrals, SciPy PCHIP", study_time="45–60 min")
+        + r"""
+
 # 3. Replotting the 1926 Data in Modern SI Rheological Variables
 
 In 1926, Herschel and Bulkley plotted instrument-level variables—volumetric flow rate $q$ ($\mathrm{cm^3/s}$) against driving pressure $P$ ($\mathrm{gf/cm^2}$)—because the general capillary shear-rate transformation for non-Newtonian fluids was not published until Herzog and Weissenberg (1928), Rabinowitsch (1929), and Mooney (1931) two to five years later.
 
-Replotting all four 1926 viscometers (`113` Bingham measurements from Table III plus `52` digitised Ostwald measurements from German Fig. 2) in modern SI material variables—wall shear stress $\tau_w$ ($\mathrm{Pa}$), true wall shear rate $\dot{\gamma}_w$ ($\mathrm{s^{-1}}$), and steady shear viscosity $\eta(\dot{\gamma}_w) = \tau_w / \dot{\gamma}_w$ ($\mathrm{Pa\cdot s}$)—directly tests whether the four capillaries measure a single underlying constitutive curve. Doing so accurately requires evaluating the **local** logarithmic slope $b(P) = \mathrm{d}\ln q / \mathrm{d}\ln P$ rather than assuming a constant slope $n$ when the initial pressure offset $K > 0$.
-
-> **Companion worked solutions:** [Chapter 3 Worked Solutions](../solutions/03_solutions.ipynb)
+Replotting all four 1926 viscometers (`113` Bingham measurements from Table III plus `52` digitised Ostwald measurements from German Fig. 2, `165` points in total) in modern SI material variables—wall shear stress $\tau_w$ ($\mathrm{Pa}$), true wall shear rate $\dot\gamma_w$ ($\mathrm{s^{-1}}$), and steady shear viscosity $\eta(\dot\gamma_w) = \tau_w / \dot\gamma_w$ ($\mathrm{Pa\cdot s}$)—directly tests whether the four capillaries measure a single underlying constitutive curve. Doing so accurately requires evaluating the **local** logarithmic slope $b(P) = \mathrm{d}\ln q / \mathrm{d}\ln P$ rather than assuming a constant slope $n$ when the initial pressure offset $K > 0$.
 
 ## Learning Objectives
 
 After completing this chapter, you will be able to:
 
-1. Transform raw capillary $(P, q)$ data into true wall shear stress $\tau_w$ ($\mathrm{Pa}$) and apparent wall shear rate $\dot{\gamma}_{\mathrm{app}} = 32 q / (\pi d^3)$ ($\mathrm{s^{-1}}$) using standard SI gravity $g_n = 980.665\ \mathrm{cm/s^2}$.
-2. Derive and apply the exact Weissenberg–Rabinowitsch correction $\dot{\gamma}_w = \dot{\gamma}_{\mathrm{app}}(3 + b) / 4$ with $b(P) = \mathrm{d}\ln q / \mathrm{d}\ln P = n P / (P - K)$ for $K \geq 0$, and verify it against model-free monotone PCHIP differentiation.
-3. Collapse the multi-capillary 1926 rubber–benzene datasets onto master $\tau_w(\dot{\gamma}_w)$ and $\eta(\dot{\gamma}_w)$ curves and quantify the $4.4\%$ wall shear-rate error avoided by accounting for $K > 0$ at low pressures in Bingham No. 2.
+1. **Conceptual & Mathematical:** Transform raw capillary $(P, q)$ data into true wall shear stress $\tau_w$ ($\mathrm{Pa}$) and apparent wall shear rate $\dot\gamma_{\mathrm{app}} = 32 q / (\pi d^3)$ ($\mathrm{s^{-1}}$) using standard SI gravity $g_n = 980.665\ \mathrm{cm/s^2}$.
+2. **Algorithmic:** Derive and apply the exact Weissenberg–Rabinowitsch correction $\dot\gamma_w = 0.25\,(3 + b)\,\dot\gamma_{\mathrm{app}}$ with $b(P) = \mathrm{d}\ln q / \mathrm{d}\ln P = n P / (P - K)$ for $K \geq 0$, and verify it against model-free monotone PCHIP and quadratic log–log differentiation.
+3. **Verification:** Collapse the multi-capillary 1926 rubber–benzene datasets onto master $\tau_w(\dot\gamma_w)$ and $\eta(\dot\gamma_w)$ curves and verify the $+4.40\%$ wall shear-rate correction contributed by $K > 0$ at low pressure in Bingham No. 2.
 """
     ),
     md(
@@ -30,22 +30,22 @@ After completing this chapter, you will be able to:
 In any circular tube of diameter $d = 2R$ and length $L$, axial force equilibrium gives the wall shear stress independently of the fluid's constitutive equation:
 
 $$
-\tau_w = \frac{\Delta p\,d}{4 L}, \qquad \Delta p = P\,g_n \times 0.1\ \mathrm{Pa}\quad (1\ \mathrm{gf/cm^2} = 98.0665\ \mathrm{Pa}).
+\tau_w = \frac{\Delta p\,d}{4 L}, \qquad \Delta p = 0.1\,P\,g_n\ \mathrm{Pa}\quad (1\ \mathrm{gf/cm^2} = 98.0665\ \mathrm{Pa}).
 $$
 
-For a Newtonian fluid, the parabolic velocity profile yields the apparent wall shear rate $\dot{\gamma}_{\mathrm{app}} = 32 q / (\pi d^3) = 4 q / (\pi R^3)$. For any steady, laminar, incompressible fluid with no wall slip ($u_z(R) = 0$) whose shear rate $\dot{\gamma} = f(\tau)$ depends only on local shear stress $\tau = \tau_w (r / R)$, changing variables from $r$ to $\tau$ in the flux integral gives
+For a Newtonian fluid, the parabolic velocity profile yields the apparent wall shear rate $\dot\gamma_{\mathrm{app}} = 32 q / (\pi d^3) = 4 q / (\pi R^3)$. For any steady, laminar, incompressible fluid with no wall slip ($u_z(R) = 0$) whose shear rate $\dot\gamma = f(\tau)$ depends only on local shear stress $\tau = \tau_w (r / R)$, changing variables from $r$ to $\tau$ in the flux integral gives
 
 $$
-\frac{\dot{\gamma}_{\mathrm{app}}}{4} = \frac{q}{\pi R^3} = \frac{1}{\tau_w^3}\int_0^{\tau_w} \tau^2 f(\tau)\,\mathrm{d}\tau.
+\frac{1}{4}\dot\gamma_{\mathrm{app}} = \frac{q}{\pi R^3} = \frac{1}{\tau_w^3}\int_0^{\tau_w} \tau^2 f(\tau)\,\mathrm{d}\tau.
 $$
 
 Multiplying both sides by $\tau_w^3$ and differentiating with respect to $\tau_w$ via Leibniz's rule yields the exact **Weissenberg–Rabinowitsch equation**:
 
 $$
-\dot{\gamma}_w = f(\tau_w) = \dot{\gamma}_{\mathrm{app}}\left(\frac{3 + b}{4}\right), \qquad b = \frac{\mathrm{d}\ln q}{\mathrm{d}\ln \tau_w} = \frac{\mathrm{d}\ln q}{\mathrm{d}\ln P} = \frac{1}{n'},
+\dot\gamma_w = f(\tau_w) = \left(\frac{3 + b}{4}\right)\dot\gamma_{\mathrm{app}}, \qquad b = \frac{\mathrm{d}\ln q}{\mathrm{d}\ln \tau_w} = \frac{\mathrm{d}\ln q}{\mathrm{d}\ln P} = \frac{1}{n'},
 $$
 
-where $n' = \mathrm{d}\ln \tau_w / \mathrm{d}\ln \dot{\gamma}_{\mathrm{app}}$ is the local Metzner–Reed flow index.
+where $n' = \mathrm{d}\ln \tau_w / \mathrm{d}\ln \dot\gamma_{\mathrm{app}}$ is the local Metzner–Reed flow index (Metzner & Reed, 1955).
 
 ### Crucial Distinction When $K > 0$
 
@@ -55,12 +55,15 @@ $$
 b(P) = P\,\frac{\mathrm{d}\ln q}{\mathrm{d}P} = \frac{n\,P}{P - K} > n.
 $$
 
-At the lowest measured pressure of the `1.190%` run ($P = 124.4\ \mathrm{gf/cm^2}, K = 15\ \mathrm{gf/cm^2}, n = 1.42$), $b(P) = 1.42 \times 124.4 / 109.4 = 1.615$—which is $13.7\%$ steeper than $n = 1.42$, increasing the true wall shear rate $\dot{\gamma}_w$ by $(3 + 1.615)/(3 + 1.42) - 1 = +4.41\%$.
+At the lowest measured pressure of the `1.190%` run ($P = 124.4\ \mathrm{gf/cm^2}, K = 15\ \mathrm{gf/cm^2}, n = 1.42$), $b(P) = 1.42 \times 124.4 / 109.4 = 1.615$—which is $13.71\%$ steeper than $n = 1.42$, increasing the true wall shear rate $\dot\gamma_w$ by $(3 + 1.6147)/(3 + 1.42) - 1 = +4.40\%$.
 
 ## Inside the Algorithm
 
-1. For every series in Table III (`B3`, `B2`) and digitised Fig. 2 (`O1`, `O2`), compute $\tau_w$ in $\mathrm{Pa}$ using `hb1926.wall_shear_stress_pa(..., g=G_STD)` and evaluate $\dot{\gamma}_w$ using `hb1926.weissenberg_rabinowitsch_shear_rate` with `method="analytical"` ($b = n P / (P - K)$).
-2. Cross-check `method="analytical"` against model-free monotone spline differentiation (`method="pchip"`) and quadratic log–log differentiation (`method="poly2"`) on the `K > 0` runs, verifying that the data themselves exhibit the elevated local slope $b(P) > n$.
+1. For every series in Table III (`B3`, `B2`) and digitised Fig. 2 (`O1`, `O2`), compute $\tau_w$ in $\mathrm{Pa}$ using `hb1926.wall_shear_stress_pa(..., g=G_STD)` and evaluate $\dot\gamma_w$ using `hb1926.weissenberg_rabinowitsch_shear_rate` with `method="analytical"` ($b = n P / (P - K)$).
+2. Cross-check `method="analytical"` against model-free monotone spline differentiation (`method="pchip"`) and quadratic log–log differentiation (`method="poly2"`).
+
+> **Numerical Watch-Outs:**
+> - **Numerical differentiation of noisy experimental $(P, q)$ points:** Differentiating raw experimental $(\ln P, \ln q)$ point-by-point with finite differences amplifies last-digit rounding in $q$; smooth quadratic log–log regression (`method="poly2"`) or shape-preserving monotone PCHIP splines (`method="pchip"`, especially on interior points away from one-sided boundary stencils) suppresses derivative noise while capturing curvature when $K > 0$.
 """
     ),
     code(BOOTSTRAP_CELL),
@@ -169,9 +172,10 @@ assert overlap_rel_diff < 0.045
 # Two-panel SI constitutive master plot:
 # (a) True wall shear stress tau_w (Pa) vs true wall shear rate gamma_dot_w (s^-1)
 # (b) True shear viscosity eta (Pa*s) vs true wall shear rate gamma_dot_w (s^-1)
+from matplotlib.ticker import FuncFormatter, NullFormatter, ScalarFormatter
+
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 4.0))
 
-# Plot smooth constitutive guide curves for each Bingham concentration band first
 conc_bands = [
     (0.399, "0.40%", ("B2",)),
     (0.599, "0.60%", ("B3",)),
@@ -195,10 +199,8 @@ for c_nom, c_lbl, viscs_fit in conc_bands:
     ax2.plot(xg, yg / xg, color=INK2, lw=0.9, alpha=0.75, zorder=2)
 
     # Place concentration callout cleanly in open whitespace for both panels
-    if c_lbl == "1.11%":
-        idx_pt, dx_pt, dy_pt, ha_pt = 0, -4, 0, "right"
-    elif c_lbl == "0.80%":
-        idx_pt, dx_pt, dy_pt, ha_pt = 0, 2, -7, "left"
+    if c_lbl in ("1.11%", "0.80%"):
+        idx_pt, dx_pt, dy_pt, ha_pt = 0, -5, 0, "right"
     else:
         idx_pt, dx_pt, dy_pt, ha_pt = -1, 4, 0, "left"
     ax1.annotate(
@@ -230,11 +232,9 @@ for v in ("O1", "O2", "B3", "B2"):
     mark_viscometer(ax1, sub_v["gamma_dot_w_s"], sub_v["tau_w_pa"], v, ms=4.3)
     mark_viscometer(ax2, sub_v["gamma_dot_w_s"], sub_v["eta_pa_s"], v, ms=4.3)
 
-from matplotlib.ticker import FuncFormatter, NullFormatter, ScalarFormatter
-
 ax1.set_xscale("log")
 ax1.set_yscale("log")
-ax1.set_xlim(130.0, 14500.0)
+ax1.set_xlim(125.0, 14500.0)
 ax1.set_ylim(1.8, 88.0)
 ax1.set_xticks([200, 500, 1000, 2000, 5000, 10000])
 ax1.xaxis.set_major_formatter(ScalarFormatter())
@@ -249,7 +249,7 @@ ax1.legend(loc="upper left", fontsize=7.8)
 
 ax2.set_xscale("log")
 ax2.set_yscale("log")
-ax2.set_xlim(130.0, 14500.0)
+ax2.set_xlim(125.0, 14500.0)
 ax2.set_ylim(1.9e-3, 0.042)
 ax2.set_xticks([200, 500, 1000, 2000, 5000, 10000])
 ax2.xaxis.set_major_formatter(ScalarFormatter())
@@ -270,13 +270,28 @@ plt.show()
         r"""
 ### How to Read This Figure
 
-- **Panel (a)** places all `165` flow–pressure points from the four 1926 instruments on a single true constitutive diagram $\tau_w(\dot{\gamma}_w)$ in pascals and reciprocal seconds. Across every concentration where Bingham No. 3 ($\triangle$, $d = 0.1018\ \mathrm{cm}$) and Bingham No. 2 ($\square$, $d = 0.0689\ \mathrm{cm}$) overlap (`0.69%`, `1.00%`, `1.20%`), the two instruments collapse onto a single curve, with Bingham No. 2 extending each concentration band to higher wall shear stresses ($50\text{–}70\ \mathrm{Pa}$) and revealing subtle low-stress upward curvature on the `1.00%` and `1.20%` curves where $K > 0$.
-- **Panel (b)** replots the same data as steady shear viscosity $\eta(\dot{\gamma}_w) = \tau_w / \dot{\gamma}_w$ ($\mathrm{Pa\cdot s}$). Even the `0.40%` solution ($n = 1.14, m = 0.88$) exhibits clear shear thinning across a decade of shear rate, while the `1.20%` solution thins by more than a factor of three between $50\ \mathrm{s^{-1}}$ and $1100\ \mathrm{s^{-1}}$ (`80 mPa·s` down to `25 mPa·s`, roughly $40\text{–}130\times$ pure benzene's viscosity of $\sim 0.56\ \mathrm{mPa\cdot s}$ at $30\ ^\circ\mathrm{C}$). At `0.80%`, the digitised Ostwald points (`O1`, `O2`) agree closely with `B3`, whereas at `0.99%` and `1.19%` the open-bulb Ostwald runs sit systematically higher due to solvent evaporation during air blow-through (German paper, p. 295).
+- **Panel (a)** places all `165` flow–pressure points from the four 1926 instruments on a single true constitutive diagram $\tau_w(\dot\gamma_w)$ in pascals and reciprocal seconds. Across every concentration where Bingham No. 3 ($\triangle$, $d = 0.1018\ \mathrm{cm}$) and Bingham No. 2 ($\square$, $d = 0.0689\ \mathrm{cm}$) overlap (`0.69%`, `1.00%`, `1.20%`), the two instruments collapse onto a single curve, with Bingham No. 2 extending each concentration band to higher wall shear stresses ($50$ to $72\ \mathrm{Pa}$) and revealing subtle low-stress upward curvature on the `1.00%` and `1.20%` curves where $K > 0$.
+- **Panel (b)** replots the same data as steady shear viscosity $\eta(\dot\gamma_w) = \tau_w / \dot\gamma_w$ ($\mathrm{Pa\cdot s}$). Even the `0.40%` solution ($n = 1.14, m = 0.88$) exhibits clear shear thinning across more than a decade of shear rate ($3.2$ down to $2.3\ \mathrm{mPa\cdot s}$), while the `1.20%` band (`B3 1.210%` + `B2 1.190%`, plus `O1/O2 1.190%`) spans $\dot\gamma_w \approx 487$ to $7076\ \mathrm{s^{-1}}$ and thins by more than a factor of two from $21.6\ \mathrm{mPa\cdot s}$ down to $10.1\ \mathrm{mPa\cdot s}$ ($18\times$ to $39\times$ pure benzene's viscosity of $\sim 0.56\ \mathrm{mPa\cdot s}$ at $30\ ^\circ\mathrm{C}$). At `0.80%`, the digitised Ostwald points (`O1`, `O2`) agree closely with `B3`, whereas at `1.00%` and `1.20%` the open-bulb Ostwald points sit slightly above `B2`/`B3` due to solvent evaporation during high-pressure air blow-through (German paper, p. 295).
+
+## Conceptual Exploration & Self-Check Questions
+
+<details>
+<summary><b>Self-Check 1:</b> Does the Weissenberg–Rabinowitsch equation assume a power-law or Herschel–Bulkley constitutive equation?</summary>
+
+No. Its derivation assumes only (i) steady, axisymmetric, laminar, fully developed flow ($\tau(r) = \tau_w r / R$), (ii) incompressibility, (iii) zero wall slip ($u_z(R) = 0$), and (iv) a local viscometric relation $\dot\gamma = f(\tau)$ without wall-depletion layers. Consequently, $\dot\gamma_w = 0.25(3 + \mathrm{d}\ln q / \mathrm{d}\ln \tau_w)\dot\gamma_{\mathrm{app}}$ holds identically for Newtonian, power-law, Bingham, Herschel–Bulkley, and Carreau–Yasuda fluids alike.
+</details>
+
+<details>
+<summary><b>Self-Check 2:</b> What happens to the local logarithmic slope b = d(ln q)/d(ln τ_w) as τ_w approaches a true yield stress τ_y from above?</summary>
+
+As $\tau_w \to \tau_y^+$, volumetric flow $q \to 0$ while $\tau_w > 0$ remains finite, so $b = (\tau_w / q)(\mathrm{d}q / \mathrm{d}\tau_w) \to +\infty$ ($n' = 1 / b \to 0$). Physically, the sheared layer collapses into an infinitesimally thin wall annulus while the central solid plug fills the tube ($r_p / R \to 1$).
+</details>
 
 ## Exercises
 
-1. **Magnitude of the non-Newtonian Rabinowitsch correction $(3 + b) / 4$:** Across all `113` Bingham measurements in Table III, compute the percentage difference $100(\dot{\gamma}_w / \dot{\gamma}_{\mathrm{app}} - 1) = 25(b - 1)$ between the true wall shear rate and the Newtonian apparent shear rate. Identify which measurement has the largest Rabinowitsch correction and compare the exact $K > 0$ result against the naive $b = n$ approximation.
-2. **Checking absence of wall slip via Mooney's criterion (`B3` vs `B2`):** In the absence of wall slip ($u_s = 0$), plotting apparent shear rate $\dot{\gamma}_{\mathrm{app}} = 32 q / (\pi d^3)$ at fixed wall shear stress $\tau_w$ for two capillaries of different diameters $d_{\mathrm{B3}} = 0.1018\ \mathrm{cm}$ and $d_{\mathrm{B2}} = 0.0689\ \mathrm{cm}$ must yield identical curves independent of $1/d$. Interpolate $\dot{\gamma}_{\mathrm{app}}(\tau_w)$ on the overlapping $\tau_w$ interval at $c \approx 0.69\%$ and place an upper bound on any apparent slip velocity $u_s$ ($\mathrm{mm/s}$) from Mooney's relation $\dot{\gamma}_{\mathrm{app}}(\tau_w, d) = \dot{\gamma}_{\mathrm{app},0}(\tau_w) + 8 u_s(\tau_w) / d$.
+1. **Magnitude of the non-Newtonian Rabinowitsch correction $0.25(3 + b)$:** Across all `113` Bingham measurements in Table III, compute the percentage boost $25(b - 1)$ of the true wall shear rate $\dot\gamma_w$ above the Newtonian apparent shear rate $\dot\gamma_{\mathrm{app}}$. Identify which measurement has the largest Rabinowitsch boost and compare the exact $K > 0$ result against the naive $b = n$ approximation.
+2. **Checking absence of wall slip via Mooney's criterion (`B3` vs `B2`):** In the absence of wall slip ($u_s = 0$), plotting apparent shear rate $\dot\gamma_{\mathrm{app}} = 32 q / (\pi d^3)$ at fixed wall shear stress $\tau_w$ for two capillaries of different diameters $d_{\mathrm{B3}} = 0.1018\ \mathrm{cm}$ and $d_{\mathrm{B2}} = 0.0689\ \mathrm{cm}$ yields identical curves independent of $1/d$. Interpolate $\dot\gamma_{\mathrm{app}}$ on the overlapping $\tau_w$ interval at $c \approx 0.69\%$ and compare the relative inter-capillary offset against Mooney's relation $\Delta\dot\gamma_{\mathrm{app}} = 8 u_s (d_2^{-1} - d_3^{-1})$.
+3. **Model-free spline (`pchip`, `poly2`) vs analytical Weissenberg–Rabinowitsch across all 10 Bingham series:** Compute `method="pchip"` and `method="poly2"` wall shear rates directly from raw Table III $(P, q)$ data across all `113` measurements without using Table IV's $(n, K)$, and verify their interior median agreement with `method="analytical"`.
 """
     ),
 ]

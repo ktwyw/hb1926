@@ -18,11 +18,11 @@ The authors' English terms of 1926, their present-day equivalents, the 1926 Germ
 | mobility, $1/S$ | reciprocal plastic viscosity | Beweglichkeit | 流动度 | подвижность | қозғалғыштық |
 | stiffness, $S$ | plastic viscosity | Steifigkeit | 刚度 | жёсткость | қатаңдық |
 | hardness (rigidity) | hardness; elastic rigidity | Härte (Starrheit) | 硬度（刚性） | твёрдость (упругая жёсткость) | қаттылық (серпімді қатаңдық) |
-| friction constant, $f$ (Bingham, 1916) | yield stress | Reibungskonstante | 摩擦常数 | константа трения | үйкеліс тұрақтысы |
-| rate of flow, $q$ | volumetric flow rate | Strömungsgeschwindigkeit (Ausflußmenge pro Sek.) | 流量 | расход | шығын |
+| friction constant, $f$ (Bingham, 1916) | yield stress | — | 摩擦常数 | константа трения | үйкеліс тұрақтысы |
+| rate of flow, $q$ | volumetric flow rate | Strömungsgeschwindigkeit (in ccm pro sec); Größe der Strömung; Durchflußmenge | 流量 | расход | шығын |
 | flow-pressure graph (diagram) | flow curve of the instrument | Strömungsdruckdiagramm | 流量-压力图 | диаграмма «расход – давление» | «шығын – қысым» диаграммасы |
 | logarithmic flow-pressure diagram | log–log flow curve | logarithmisches Strömungsdruckdiagramm | 对数流量-压力图 | логарифмическая диаграмма «расход – давление» | логарифмдік «шығын – қысым» диаграммасы |
-| rate of shear | shear rate | Schergeschwindigkeit | 剪切速率 | скорость сдвига | ығысу жылдамдығы |
+| rate of shear | shear rate | Größe der Scherung | 剪切速率 | скорость сдвига | ығысу жылдамдығы |
 | shearing stress; shearing force (at the wall) | (wall) shear stress | Scherspannung; Scherkraft (an den Wänden) | 剪切应力；（壁面）剪切力 | касательное напряжение (на стенке) | (қабырғадағы) жанама кернеу |
 | slip at the walls | wall slip | Gleiten an den Wänden | 壁面滑移 | пристенное скольжение | қабырға маңындағы сырғанау |
 | kinetic energy correction | kinetic energy (Hagenbach) correction | Korrektion für die kinetische Energie | 动能修正 | поправка на кинетическую энергию | кинетикалық энергияға түзету |

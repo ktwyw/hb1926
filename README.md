@@ -29,10 +29,10 @@ The two texts differ substantially. The German version alone prints the flow–p
 
 | Language | The English paper (ASTM) | The German paper (*Kolloid-Z.*) |
 |:--|:--|:--|
-| English | Verbatim annotated transcription (`papers/en-astm/`) | Annotated translation from the German (`papers/en-from-german/`) |
-| 中文 | Full translation (`papers/zh-from-english/`) | Full translation (`papers/zh-from-german/`) |
-| Русский | Full translation (`papers/ru-from-english/`) | Full translation (`papers/ru-from-german/`) |
-| Қазақша (Cyrillic) | Full translation (`papers/kk-from-english/`) | Full translation (`papers/kk-from-german/`) |
+| English | [Markdown](papers/en-astm/index.md) · [PDF](exports/hb1926_en_astm.pdf) | [Markdown](papers/en-from-german/index.md) · [PDF](exports/hb1926_en_from_german.pdf) |
+| 中文 | [Markdown](papers/zh-from-english/index.md) · [PDF](exports/hb1926_zh_astm.pdf) | [Markdown](papers/zh-from-german/index.md) · [PDF](exports/hb1926_zh_from_german.pdf) |
+| Русский | [Markdown](papers/ru-from-english/index.md) · [PDF](exports/hb1926_ru_astm.pdf) | [Markdown](papers/ru-from-german/index.md) · [PDF](exports/hb1926_ru_from_german.pdf) |
+| Қазақша (Cyrillic) | [Markdown](papers/kk-from-english/index.md) · [PDF](exports/hb1926_kk_astm.pdf) | [Markdown](papers/kk-from-german/index.md) · [PDF](exports/hb1926_kk_from_german.pdf) |
 
 Each of the eight editions has a standalone publication-grade XeLaTeX PDF in `exports/` and localized figures in `figures/{en,zh,ru,kk}/`. The German original is cited via Springer Nature (`doi:10.1007/BF01432034`), not reproduced. Editorial `[Tr.]` footnotes record every primary-source erratum, typographical ambiguity, and structural departure between the ASTM and *Kolloid-Zeitschrift* printings.
 
@@ -40,17 +40,18 @@ The Russian and Kazakh translations are open to specialist review; corrections a
 
 ### 2. Companion `hb1926` Python package & *Learning by Computing* suite
 
-The installable `hb1926` package (`numpy` + `scipy` core; lazy `hb1926.plotting` module) provides zero-pandas dataset loaders, 1926 CGS (`g = 981 cm/s²`) vs modern SI (`g_n = 980.665 cm/s²`) unit conversions, exact Weissenberg–Rabinowitsch wall shear-rate transformations for $K \ge 0$, Buckingham–Reiner Bingham plastic capillary flux, and the exact closed-form Herschel–Bulkley capillary plug-flow law verified against 64-point endpoint-regularised Gauss–Legendre quadrature.
+The installable `hb1926` package (`numpy` + `scipy` core; lazy `hb1926.plotting` module) provides zero-pandas dataset loaders, 1926 CGS (`g = 981 cm/s²`) vs modern SI (`g_n = 980.665 cm/s²`) unit conversions, exact Weissenberg–Rabinowitsch wall shear-rate transformations for $K \ge 0$, Buckingham–Reiner Bingham plastic capillary flux, the exact closed-form Herschel–Bulkley capillary plug-flow law verified against 64-point endpoint-regularised Gauss–Legendre quadrature, and a 1D radial conservative Finite-Volume viscoplastic PDE solver with Papanastasiou regularisation (`papanastasiou_capillary_profile`, `bingham_number`).
 
 | Chapter | Focus | Worked Solutions |
 |:--|:--|:--|
-| `01_tables_and_checks.ipynb` | Auditing Tables II, III & IV; Poiseuille constant $C$; OLS vs 1926 graphical $(n, I, K)$ | `solutions/01_solutions.ipynb` |
-| `02_dryden_footnote.ipynb` | Symbolic & numerical verification of H. L. Dryden's 1926 footnote and why $K > 0$ breaks pure power-law integration | `solutions/02_solutions.ipynb` |
-| `03_modern_replot.ipynb` | True wall shear stress $\tau_w$ ($\mathrm{Pa}$) and Weissenberg–Rabinowitsch shear rate $\dot{\gamma}_w$ ($\mathrm{s^{-1}}$) across all 165 data points (`B3`, `B2`, `O1`, `O2`) | `solutions/03_solutions.ipynb` |
-| `04_vocabulary.ipynb` | Quantitative mapping of 1926 "apparent viscosity", "stiffness" $S$, "mobility" $\mu$, and "yield shear value" $f$ (`BO` vs `OF`) via Buckingham–Reiner tangents | `solutions/04_solutions.ipynb` |
-| `05_herschel_bulkley_capillary_law.ipynb` | Exact Herschel–Bulkley capillary plug-flow integration vs 1926 $q = k(P - K)^n$: why $K$ is tube-dependent while $(\tau_y, K_{\mathrm{HB}}, m)$ are material constants | `solutions/05_solutions.ipynb` |
+| [`01_tables_and_checks.ipynb`](notebooks/01_tables_and_checks.ipynb) | Auditing Tables II, III & IV and digitised Ostwald Fig. 2; Poiseuille constant $C$; OLS/WLS vs 1926 graphical $(n, I, K)$ | [`solutions/01_solutions.ipynb`](solutions/01_solutions.ipynb) |
+| [`02_dryden_footnote.ipynb`](notebooks/02_dryden_footnote.ipynb) | Symbolic & numerical verification of H. L. Dryden's 1926 footnote (Eq. 9a) and removal of the $(L/d)^{n-1}$ aspect-ratio drift across all 20 $K = 0$ series | [`solutions/02_solutions.ipynb`](solutions/02_solutions.ipynb) |
+| [`03_modern_replot.ipynb`](notebooks/03_modern_replot.ipynb) | True wall shear stress $\tau_w$ ($\mathrm{Pa}$) and Weissenberg–Rabinowitsch shear rate $\dot\gamma_w$ ($\mathrm{s^{-1}}$) across all 165 data points (`B3`, `B2`, `O1`, `O2`) | [`solutions/03_solutions.ipynb`](solutions/03_solutions.ipynb) |
+| [`04_vocabulary.ipynb`](notebooks/04_vocabulary.ipynb) | Quantitative mapping of 1926 "apparent viscosity", "stiffness" $S$, "mobility" $1/S$, and "yield shear value" $f$ ($OE$ vs $OF$, $R = OE/OF$) via Buckingham–Reiner tangents | [`solutions/04_solutions.ipynb`](solutions/04_solutions.ipynb) |
+| [`05_herschel_bulkley_capillary_law.ipynb`](notebooks/05_herschel_bulkley_capillary_law.ipynb) | Exact Herschel–Bulkley capillary plug-flow integration vs 1926 $q = k(P - K)^n$: why $K$ is tube-dependent while $(\tau_y, K_{\mathrm{HB}}, m)$ are material constants | [`solutions/05_solutions.ipynb`](solutions/05_solutions.ipynb) |
+| [`06_efflux_and_viscoplastic_pde.ipynb`](notebooks/06_efflux_and_viscoplastic_pde.ipynb) | Reconciling Table I & Fig. 1 Ostwald gravity efflux with Table IV; Bingham number $Bn$ and fixed-mesh Papanastasiou Finite-Volume viscoplastic PDE solver | [`solutions/06_solutions.ipynb`](solutions/06_solutions.ipynb) |
 
-All numerical claims are verified in the stratified validation report (`docs/VALIDATION.md`, generated by `python docs/validate.py --strict`) and the automated `pytest` suite (`tests/test_hb1926.py`).
+All numerical claims are verified in the 13-gate stratified validation report ([`docs/VALIDATION.md`](docs/VALIDATION.md), generated by `python docs/validate.py --strict`) and the automated `pytest` suite ([`tests/test_hb1926.py`](tests/test_hb1926.py)).
 
 ---
 
@@ -64,10 +65,10 @@ index.md, front/         landing page, about, conventions, copyright, how to cit
 papers/<lang>-<source>/  eight annotated editions (en-astm, en-from-german, zh/ru/kk)
 papers/_tables/<lang>/   localized Tables I-IV generated from data/
 compare/                 side-by-side differences (en, zh, ru, kk) and 5-language glossary
-lessons/                 deterministic Python source modules for chapters 01-05
-solution_lessons/        deterministic Python source modules for worked solutions 01-05
-notebooks/               executed chapter notebooks (01-05)
-solutions/               executed worked-solution notebooks (01-05)
+lessons/                 deterministic Python source modules for chapters 01-06
+solution_lessons/        deterministic Python source modules for worked solutions 01-06
+notebooks/               executed chapter notebooks (01-06)
+solutions/               executed worked-solution notebooks (01-06)
 tools/                   build_notebooks.py, execute_inprocess.py, check_notebooks.py
 docs/                    three-tier validation script (validate.py) and report (VALIDATION.md)
 tests/                   pytest verification suite (test_hb1926.py)
@@ -92,7 +93,7 @@ python docs/validate.py --strict
 python tools/build_notebooks.py --check
 python tools/check_notebooks.py
 
-# Rebuild and execute all 10 notebooks from deterministic Python sources
+# Rebuild and execute all 12 notebooks from deterministic Python sources
 python tools/build_notebooks.py
 python tools/execute_inprocess.py
 
@@ -171,7 +172,7 @@ If you use this book, its translations, datasets, or the `hb1926` Python package
   author  = {Wang, Yanwei},
   title   = {Herschel and Bulkley (1926): The English and German Papers, with Translations and Recomputations},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.1.0},
   url     = {https://github.com/ktwyw/hb1926}
 }
 ```
