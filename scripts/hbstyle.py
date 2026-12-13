@@ -5,11 +5,14 @@ Colours: the 14-stop diverging palette of the sheet-die-design and melt-printing
 books (ktwyw/sheet-die-design, ktwyw/melt-printing), adapted from Josey, S. A. et al.,
 Nature 636, 635-639 (2024), https://doi.org/10.1038/s41586-024-08368-y.
 Cool colours for the Ostwald viscometers, warm colours for the Bingham viscometers."""
-import os, pathlib
+import logging
+import os
+import pathlib
 import matplotlib as mpl
-mpl.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -52,13 +55,15 @@ STRINGS = {
   "Herschel and Bulkley, Ostwald No. 2": "赫歇尔和巴克利，奥斯特瓦尔德 2 号",
   "Concentration (per cent)": "浓度（%）", "Relative time of flow": "相对流出时间",
   "Pressure (g. per sq. cm.)": "压力（g/cm²）", "Flow (c.c. per sec.)": "流量（cm³/s）",
-  "Yield shear value, $f$ (dynes per sq. cm.)": "屈服剪切值 f（dyn/cm²）",
-  "Mobility, $1/S$ (sq. cm. per dyne-sec.)": "流动度 1/S（cm²/(dyn·s)）",
-  "Stiffness, $S$ (dyne-sec. per sq. cm.)": "刚度 S（dyn·s/cm²）",
+  "Yield shear value, $f$ (dynes per sq. cm.)": "屈服剪切值 $f$（dyn/cm²）",
+  "Mobility, $1/S$ (sq. cm. per dyne-sec.)": "流动度 $1/S$（cm²/(dyn·s)）",
+  "Stiffness, $S$ (dyne-sec. per sq. cm.)": "刚度 $S$（dyn·s/cm²）",
   "Mobility (full lines)": "流动度（实线）", "Stiffness\n(dashed lines)": "刚度\n（虚线）",
-  r"$\log P$ or $\log\,(P-K)$  ($P$ in g. per sq. cm.)": "lg P 或 lg (P − K)（P 单位 g/cm²）",
-  r"$\log q$  ($q$ in c.c. per sec.)": "lg q（q 单位 cm³/s）",
-  "Exponent, $n$": "指数 n", "Exponent $n$ (dashed line)": "指数 n（虚线）", "$I$ (full line)": "I（实线）",
+  r"$\log P$ or $\log\,(P-K)$  ($P$ in g. per sq. cm.)": r"$\log P$ 或 $\log\,(P - K)$（$P$ 单位 g/cm²）",
+  r"$\log q$  ($q$ in c.c. per sec.)": r"$\log q$（$q$ 单位 cm³/s）",
+  "Exponent, $n$": "指数 $n$",
+  "Exponent $n$\n(dashed line)": "指数 $n$（虚线）",
+  "$I$ (full line)": "$I$（实线）",
  },
  "ru": {
   "Ostwald No. 1": "Оствальд № 1", "Ostwald No. 2": "Оствальд № 2",
@@ -74,7 +79,9 @@ STRINGS = {
   "Mobility (full lines)": "Подвижность (сплошные линии)", "Stiffness\n(dashed lines)": "Жёсткость\n(штриховые линии)",
   r"$\log P$ or $\log\,(P-K)$  ($P$ in g. per sq. cm.)": r"$\log P$ или $\log\,(P-K)$ ($P$ в г/см²)",
   r"$\log q$  ($q$ in c.c. per sec.)": r"$\log q$ ($q$ в см³/с)",
-  "Exponent, $n$": "Показатель $n$", "Exponent $n$ (dashed line)": "Показатель $n$ (штриховая линия)", "$I$ (full line)": "$I$ (сплошная линия)",
+  "Exponent, $n$": "Показатель $n$",
+  "Exponent $n$\n(dashed line)": "Показатель $n$\n(штриховая линия)",
+  "$I$ (full line)": "$I$ (сплошная линия)",
  },
  "kk": {
   "Ostwald No. 1": "Оствальд № 1", "Ostwald No. 2": "Оствальд № 2",
@@ -86,11 +93,13 @@ STRINGS = {
   "Pressure (g. per sq. cm.)": "Қысым, г/см²", "Flow (c.c. per sec.)": "Шығын, см³/с",
   "Yield shear value, $f$ (dynes per sq. cm.)": "Аққыштық шегіндегі ығысу кернеуі $f$, дин/см²",
   "Mobility, $1/S$ (sq. cm. per dyne-sec.)": "Қозғалғыштық $1/S$, см²/(дин·с)",
-  "Stiffness, $S$ (dyne-sec. per sq. cm.)": "Қаттылық $S$, дин·с/см²",
-  "Mobility (full lines)": "Қозғалғыштық (тұтас сызықтар)", "Stiffness\n(dashed lines)": "Қаттылық\n(үзік сызықтар)",
+  "Stiffness, $S$ (dyne-sec. per sq. cm.)": "Қатаңдық $S$, дин·с/см²",
+  "Mobility (full lines)": "Қозғалғыштық (тұтас сызықтар)", "Stiffness\n(dashed lines)": "Қатаңдық\n(үзік сызықтар)",
   r"$\log P$ or $\log\,(P-K)$  ($P$ in g. per sq. cm.)": r"$\log P$ немесе $\log\,(P-K)$ ($P$, г/см²)",
   r"$\log q$  ($q$ in c.c. per sec.)": r"$\log q$ ($q$, см³/с)",
-  "Exponent, $n$": "Дәреже көрсеткіші $n$", "Exponent $n$ (dashed line)": "Дәреже көрсеткіші $n$ (үзік сызық)", "$I$ (full line)": "$I$ (тұтас сызық)",
+  "Exponent, $n$": "Дәреже көрсеткіші $n$",
+  "Exponent $n$\n(dashed line)": "Дәреже көрсеткіші $n$\n(үзік сызық)",
+  "$I$ (full line)": "$I$ (тұтас сызық)",
  },
 }
 
@@ -98,21 +107,54 @@ def T(text):
     """Return the figure text in the current language."""
     return STRINGS.get(LANG, {}).get(text, text)
 
+def dec_str(s):
+    """Format decimal separator according to language convention (. for en/zh, , for ru/kk)."""
+    return str(s).replace(".", ",") if LANG in ("ru", "kk") else str(s)
+
 for _k in INSTR:
     INSTR[_k]["label"] = T(INSTR[_k]["label"])
 
+def _register_fonts():
+    candidates = list(font_manager.findSystemFonts())
+    extra_dir = os.environ.get("HB_FONT_DIR")
+    if extra_dir and pathlib.Path(extra_dir).is_dir():
+        for ext in ("*.otf", "*.ttf"):
+            candidates.extend(str(p) for p in pathlib.Path(extra_dir).glob(ext))
+    wanted = ("texgyreschola", "freeserif")
+    for f in candidates:
+        low = pathlib.Path(f).name.lower()
+        if any(w in low for w in wanted):
+            try:
+                font_manager.fontManager.addfont(f)
+            except Exception:
+                pass
+
 def apply_style():
-    for f in font_manager.findSystemFonts():
-        if "texgyreschola" in f.lower():
-            font_manager.fontManager.addfont(f)
-    serif = {"en": ["TeX Gyre Schola", "DejaVu Serif"],
-             "zh": ["TeX Gyre Schola", "Noto Serif CJK SC"],
-             "ru": ["FreeSerif", "DejaVu Serif"],
-             "kk": ["FreeSerif", "DejaVu Serif"]}[LANG]
+    _register_fonts()
+    avail = {f.name for f in font_manager.fontManager.ttflist}
+    pref = {
+        "en": ["TeX Gyre Schola", "DejaVu Serif"],
+        "zh": ["Noto Serif SC", "AR PL UMing CN", "SimSun", "Microsoft YaHei", "DejaVu Serif"],
+        "ru": ["FreeSerif", "DejaVu Serif"],
+        "kk": ["FreeSerif", "DejaVu Serif"],
+    }[LANG]
+    serif = [f for f in pref if f in avail] or ["DejaVu Serif"]
+    math_pref = "TeX Gyre Schola" if LANG in ("en", "zh") else "FreeSerif"
+    math_fam = math_pref if math_pref in avail else "DejaVu Serif"
+    math_rm = serif[0] if LANG == "zh" else math_fam
+
     mpl.rcParams.update({
-        "font.family": "serif", "font.serif": serif, "mathtext.fontset": "custom",
-        "mathtext.rm": serif[0],
-        "mathtext.it": serif[0] + ":italic",
+        "font.family": "serif",
+        "font.serif": serif,
+        "mathtext.fontset": "custom",
+        "mathtext.rm": math_rm,
+        "mathtext.it": f"{math_fam}:italic",
+        "mathtext.bf": f"{math_fam}:bold",
+        "mathtext.bfit": f"{math_fam}:italic:bold",
+        "mathtext.cal": f"{math_fam}:italic",
+        "mathtext.sf": math_rm,
+        "mathtext.tt": "DejaVu Sans Mono",
+        "axes.unicode_minus": True,
         "font.size": 8.5, "axes.labelsize": 8.5, "legend.fontsize": 7.5,
         "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
         "axes.edgecolor": INK2, "axes.labelcolor": INK, "axes.linewidth": 0.9,
@@ -141,6 +183,36 @@ def smooth(x, y, n=200, x0=None, x1=None):
     xs = np.linspace(x[0] if x0 is None else x0, x[-1] if x1 is None else x1, n)
     return xs, PchipInterpolator(x, y, extrapolate=True)(xs)
 
+def _comma_formatter(ticks):
+    if len(ticks) < 2:
+        return None
+    step = abs(float(ticks[1] - ticks[0]))
+    if step <= 0:
+        return None
+    ndec = 2
+    for d in range(6):
+        if abs(round(step * (10 ** d)) - step * (10 ** d)) < 1e-6:
+            ndec = d
+            break
+    def _fmt(val, pos=None):
+        if abs(val) < 1e-12:
+            val = 0.0
+        return f"{val:.{ndec}f}".replace(".", ",").replace("-", "\u2212")
+    return mpl.ticker.FuncFormatter(_fmt)
+
+def apply_comma_ticks(fig):
+    """Use decimal commas on numeric ticks for Russian and Kazakh editions."""
+    if LANG not in ("ru", "kk"):
+        return
+    for ax in fig.axes:
+        xf = _comma_formatter(ax.get_xticks())
+        if xf is not None:
+            ax.xaxis.set_major_formatter(xf)
+        yf = _comma_formatter(ax.get_yticks())
+        if yf is not None:
+            ax.yaxis.set_major_formatter(yf)
+
 def save(fig, name):
+    apply_comma_ticks(fig)
     FIGDIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIGDIR / f"kz_{name}.png", dpi=300)

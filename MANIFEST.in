@@ -1,0 +1,5 @@
+include LICENSE
+include DATA_LICENSE.md
+include README.md
+include CITATION.cff
+recursive-include hb1926/_data *.csv

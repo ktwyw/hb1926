@@ -3,12 +3,13 @@ project:
   id: hb1926
   title: "Herschel and Bulkley (1926): The English and German Papers, with Translations and Recomputations"
   short_title: Herschel and Bulkley (1926)
-  description: The two 1926 papers of W. H. Herschel and R. Bulkley on consistency measurements of rubber-benzene solutions — transcription, translations into English, Chinese, Russian and Kazakh, data, redrawn figures and executed notebooks.
-  keywords: [Herschel–Bulkley model, rheology, yield stress, history of rheology, capillary viscometry, translation]
+  description: The two 1926 papers of W. H. Herschel and R. Bulkley on consistency measurements of rubber-benzene solutions — transcription, translations into English, Chinese, Russian and Kazakh, data, redrawn figures, companion Python package, and executed computational rheology notebooks.
+  keywords: [Herschel-Bulkley model, rheology, computational rheology, yield stress, history of rheology, capillary viscometry, translation]
   authors:
     - name: Yanwei Wang
       orcid: 0000-0002-8488-9833
-      email: yanwei.wang@nu.edu.kz
+      email: wangyanwei@gmail.com
+      url: https://research.nu.edu.kz/en/persons/yanwei-wang/
       affiliations:
         - School of Engineering, Nazarbayev University, Astana, Kazakhstan
   github: https://github.com/ktwyw/hb1926
@@ -16,6 +17,16 @@ project:
     content: CC-BY-4.0
     code: MIT
   numbering: false
+  exclude:
+    - README.md
+    - CHANGELOG.md
+    - CONTRIBUTING.md
+    - DATA_LICENSE.md
+    - papers/_tables/**
+    - _build/**
+    - .pytest_cache/**
+    - .ruff_cache/**
+    - hb1926.egg-info/**
   toc:
     - file: index.md
     - title: About this edition
@@ -55,6 +66,15 @@ project:
         - file: notebooks/02_dryden_footnote.ipynb
         - file: notebooks/03_modern_replot.ipynb
         - file: notebooks/04_vocabulary.ipynb
+        - file: notebooks/05_herschel_bulkley_capillary_law.ipynb
+        - title: Worked solutions
+          children:
+            - file: solutions/01_solutions.ipynb
+            - file: solutions/02_solutions.ipynb
+            - file: solutions/03_solutions.ipynb
+            - file: solutions/04_solutions.ipynb
+            - file: solutions/05_solutions.ipynb
+        - file: docs/VALIDATION.md
     - file: references.md
 site:
   template: book-theme

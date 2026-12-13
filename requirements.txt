@@ -1,7 +1,10 @@
-numpy
-pandas
-scipy
-matplotlib
-jupyter
-nbclient
-sympy
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pandas>=2.0
+sympy>=1.12
+nbformat>=5.9
+nbclient>=0.8
+ipykernel>=6.25
+pytest>=7.4
+ruff>=0.4

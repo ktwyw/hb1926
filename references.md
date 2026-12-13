@@ -34,3 +34,14 @@ As printed in the papers, in alphabetical order.
 - Report of Sub-Committee on Consistency, Plasticity, etc., *Proc. Am. Soc. Testing Mats.* **26**, Part I, 516 (1926).
 - van Rossem, A., *Kolloidchem. Beih.* **10**, 83 (1918–19).
 - Whitby, G. S., in *The Theory and Application of Colloidal Behavior*, R. H. Bogue (ed.), Vol. 2, p. 652 (1924).
+
+## Editorial and modern rheological references
+
+Works cited in the `[Tr.]` editorial annotations, the `hb1926` computational rheology package, and the *Learning by Computing* chapters.
+
+- Buckingham, E., "On plastic flow through capillary tubes," *Proc. Am. Soc. Testing Mats.* **21**, 1154–1161 (1921).
+- Herzog, R. O. and Weissenberg, K., "Zur Dispersion der mechanischen Eigenschaften in kolloiden Systemen," *Kolloid-Zeitschrift* **46**, 277–286 (1928), [doi:10.1007/BF01422714](https://doi.org/10.1007/BF01422714).
+- Josey, T., Wang, H. and Thompson, J. E., "Palette diagnostics for scientific visualization," *Nature* **636**, 635–639 (2024).
+- Mooney, M., "Explicit formulas for slip and fluidity," *J. Rheol.* **2**, 210–222 (1931), [doi:10.1122/1.2116364](https://doi.org/10.1122/1.2116364).
+- Rabinowitsch, B., "Über die Viskosität und Elastizität von Solen," *Z. phys. Chem. A* **145**, 1–26 (1929), [doi:10.1515/zpch-1929-14502](https://doi.org/10.1515/zpch-1929-14502).
+- Reiner, M., "Über die Strömung einer elastischen Flüssigkeit durch eine Kapillare," *Kolloid-Zeitschrift* **39**, 80–87 (1926), [doi:10.1007/BF01425357](https://doi.org/10.1007/BF01425357).

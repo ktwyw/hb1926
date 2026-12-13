@@ -14,6 +14,7 @@ B3,0.599,stiffness_S_x1000_dyn_s_per_cm2,39.2
 B3,0.693,stiffness_S_x1000_dyn_s_per_cm2,45.3
 B3,0.8,stiffness_S_x1000_dyn_s_per_cm2,58.6
 B3,0.993,stiffness_S_x1000_dyn_s_per_cm2,75.1
+B3,1.107,stiffness_S_x1000_dyn_s_per_cm2,89.8
 B3,1.21,stiffness_S_x1000_dyn_s_per_cm2,90.8
 B2,0.399,stiffness_S_x1000_dyn_s_per_cm2,21.1
 B2,0.692,stiffness_S_x1000_dyn_s_per_cm2,41.4

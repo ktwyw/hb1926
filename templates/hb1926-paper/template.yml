@@ -30,3 +30,4 @@ packages:
   - etoolbox
   - sectsty
   - babel
+  - footmisc

@@ -1,20 +1,26 @@
 cff-version: 1.2.0
 message: "If you use this edition, please cite it as below, together with the original papers."
 title: "Herschel and Bulkley (1926): The English and German Papers, with Translations and Recomputations"
-type: dataset
+type: software
+version: 1.0.0
 authors:
   - family-names: Wang
     given-names: Yanwei
-    email: yanwei.wang@nu.edu.kz
+    email: wangyanwei@gmail.com
+    website: "https://research.nu.edu.kz/en/persons/yanwei-wang/"
     orcid: "https://orcid.org/0000-0002-8488-9833"
     affiliation: "School of Engineering, Nazarbayev University, Astana, Kazakhstan"
 repository-code: "https://github.com/ktwyw/hb1926"
 url: "https://ktwyw.github.io/hb1926/"
-license: CC-BY-4.0
-date-released: 2026-12-13
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: "2026-12-13"
 keywords:
-  - Herschel–Bulkley model
+  - Herschel-Bulkley model
   - rheology
+  - computational rheology
+  - yield stress
   - history of science
   - capillary viscometry
   - translation

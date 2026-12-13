@@ -25,8 +25,8 @@ The two texts differ. The German version alone prints the flow–pressure data a
 | English · from the German | Translation of the German paper | German |
 | 中文, Русский, Қазақша · ASTM paper | Full translations, with the discussion | the authors' English |
 | 中文, Русский, Қазақша · German paper | Full translations | the English translation of the German paper in this book (see below) |
-| Side by side | Correspondence of equations, tables, figures and passages; glossary | — |
-| Learning by computing | Executed notebooks on the 1926 data | — |
+| Side by side | Correspondence of equations, tables, figures and passages; five-language glossary | — |
+| Learning by computing | Five executed computational rheology chapters (`01`–`05`), worked solutions, `hb1926` Python package, and stratified validation report | — |
 
 The Chinese, Russian and Kazakh versions of the German paper are translated from this book's English translation of the German text, which follows the German closely and records every departure in a translator's note; these notes are carried over. A direct translation from the German may follow.
 
@@ -38,4 +38,4 @@ The Russian and Kazakh translations are drafts awaiting review by native-speakin
 
 ## Editor
 
-Yanwei Wang, School of Engineering, Nazarbayev University, Astana, Kazakhstan ([ORCID 0000-0002-8488-9833](https://orcid.org/0000-0002-8488-9833)), yanwei.wang@nu.edu.kz.
+Yanwei Wang · School of Engineering, Nazarbayev University, Astana, Kazakhstan · [NU Researcher Profile](https://research.nu.edu.kz/en/persons/yanwei-wang/) · [wangyanwei@gmail.com](mailto:wangyanwei@gmail.com) · ORCID [0000-0002-8488-9833](https://orcid.org/0000-0002-8488-9833) · [GitHub @ktwyw](https://github.com/ktwyw).

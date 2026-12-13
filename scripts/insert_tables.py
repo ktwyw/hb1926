@@ -5,7 +5,7 @@ Usage: python scripts/make_tables.py && python scripts/insert_tables.py"""
 import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PAT = re.compile(r"(:::\{table\}[^\n]*\n:label: [\w-]*table(\d)\n:align: center\n\n)(.*?)(\n:::)", re.S)
+PAT = re.compile(r"(:::\{table\}[^\n]*\n:label: [\w-]*table(\d)\n:align: center\n\n)((?:\|[^\n]*\n)+\|[^\n]*)(\n(?:\n.*?)?\n:::)", re.S)
 
 for page in sorted((ROOT / "papers").glob("*-from-german/index.md")):
     lang = page.parent.name.split("-")[0]

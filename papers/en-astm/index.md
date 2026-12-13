@@ -139,7 +139,7 @@ where $A$ must be found by trial so that a straight graph is obtained if the log
 :label: en-astm-fig6
 :width: 90%
 
-Fig. 6.—Change in $n$ and $I$ with the Concentration.
+Fig. 6.—Change in $n$ and $I$ with the Concentration.[^tfig6]
 :::
 
 Taking into consideration the empirical nature of all available equations for plastic flow, it is convenient to write,
@@ -191,12 +191,14 @@ It is difficult to locate $E$ because it requires extrapolation on a curve. If t
 :label: en-astm-disc-fig1
 :width: 90%
 
-Fig. 1.—Various Types of Flow-Pressure Graphs. (*a*)–(*c*) flow against pressure; (*d*) logarithm of flow against logarithm of pressure.
+Fig. 1.—Various Types of Flow-Pressure Graphs.
+
+[Tr.] Schematic: (*a*)–(*c*) rate of flow $q$ against pressure $P$; (*d*) $\log q$ against $\log P$ (curves $AO$, $IJ$, $LQ$) and against $\log(P-K)$ (straight line $L'Q'$).
 :::
 
 If, as frequently happens, $BC$ is located by an inadequate number of points, and is short in comparison with $CF$, even the point $F$ can not be accurately located. However, locating $E$ and $F$ as accurately as possible from the data available, it may be said that $R$ seldom exceeds 0.5.
 
-There is less difficulty in determining $R$ when the flow-pressure graphs are of the form shown at $LQ$, Fig. 1(*c*). There is still the difficulty that $MN$ may be long in comparison with $LM$, and that $LQ$, prolonged, makes a poor intersection with the pressure axis. The point $S$, however, may be located by the help of the logarithmic flow-pressure diagram, Fig. 1(*d*), on which $AO$, with a 45-deg. slope, represents a viscous liquid, and $IJ$ is the graph of a plastic material whose consistency is defined by Eq. 4 of the paper. Since the exponent $n$ is greater than unity, $IJ$ will have a steeper slope than $AO$. Finally, $LQ$ represents a plastic material in agreement with Eq. 6, and $L'Q'$ is the straight graph obtained by plotting log $q$ against log $(P-K)$. Now $K$ is the starting pressure, or value of $OS$ in Fig. 1(*c*), and for the two cases in tests of rubber-benzene solutions where the graph did not pass through the origin, $K$ was found to be 10 and 15 g. per sq. cm. Using these values, and finding $ON$ by graphical extrapolation, $R$ was found to be 0.10 and 0.07 for the 1.004 and 1.19-per-cent solutions respectively. In all other cases with rubber-benzene solutions, $OS$ and hence $R$ was zero or negligible.
+There is less difficulty in determining $R$ when the flow-pressure graphs are of the form shown at $LQ$, Fig. 1(*c*). There is still the difficulty that $MN$ may be long in comparison with $LM$, and that $LQ$, prolonged, makes a poor intersection with the pressure axis. The point $S$, however, may be located by the help of the logarithmic flow-pressure diagram, Fig. 1(*d*), on which $AO$, with a 45-deg. slope, represents a viscous liquid, and $IJ$ is the graph of a plastic material whose consistency is defined by Eq. 4 of the paper. Since the exponent $n$ is greater than unity, $IJ$ will have a steeper slope than $AO$. Finally, $LQ$ represents a plastic material in agreement with Eq. 6, and $L'O'$[^tlo] is the straight graph obtained by plotting log $q$ against log $(P-K)$. Now $K$ is the starting pressure, or value of $OS$ in Fig. 1(*c*), and for the two cases in tests of rubber-benzene solutions where the graph did not pass through the origin, $K$ was found to be 10 and 15 g. per sq. cm. Using these values, and finding $ON$ by graphical extrapolation, $R$ was found to be 0.10 and 0.07 for the 1.004 and 1.19-per-cent solutions respectively. In all other cases with rubber-benzene solutions, $OS$ and hence $R$ was zero or negligible.
 
 At the other extreme, if a flow-pressure graph shows no curvature, as in the tests of Bingham and Murray,[^d6] $R$ is equal to unity, but this value appears to require confirmation, as the yield value obtained, 18.1 dynes per sq. cm., was not in accord with values of 110 and 106 previously obtained for the same material. With this exception the highest value of $R$, 0.61, appears to have been obtained by Porst and Moskowitz for starch pastes, though most of the graphs show values of less than 0.50. They say, "By the usual practice the pressure is gradually raised from the point where there is no flow until flow just occurs. It has been found that the pressure determined by logarithmic plotting (the pressure at which flow starts) is close to the pressure found by experiments."
 
@@ -224,3 +226,5 @@ It should be noted that Eq. 6 has only been applied to rubber-benzene solutions 
 [^d6]: E. C. Bingham and H. A. Murray, Jr., "A New Combined Viscometer and Plastometer," *Proceedings*, Am. Soc. Testing Mats., Vol. 23, Part II, p. 655 (1923).
 [^tfig5]: [Tr.] The abscissa of the original figure is labelled "Log Pressure, lb. per sq. cm."; the pressures are in grams per square centimetre, as everywhere else in the paper. The ordinates are printed as logarithms with negative characteristic ($\bar{1}.6$, $\bar{2}.8$, …), that is, $-0.4$, $-1.2$, … in modern notation. Two concentrations on Bingham No. 2 are labelled 0.692 and 0.399 per cent.
 [^tgp]: [Tr.] Printed "$(gp - A)$" with a lower-case $p$; from Eq. 5 the quantity meant is $(gP - A)$.
+[^tfig6]: [Tr.] Redrawn from Table IV of the German paper; the original ASTM figure prints lower-case $l$ in place of $L$ on the axis of ordinates, matching Eq. 6.
+[^tlo]: [Tr.] Printed "$L'O'$"; in Fig. 1(*d*) the straight line is labelled $L'Q'$.

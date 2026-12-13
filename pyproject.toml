@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hb1926"
+version = "1.0.0"
+description = "Centenary computational rheology companion and primary-source datasets for Herschel and Bulkley (1926)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT AND CC-BY-4.0"}
+authors = [
+  {name = "Yanwei Wang", email = "wangyanwei@gmail.com"},
+]
+keywords = [
+  "rheology",
+  "computational-rheology",
+  "Herschel-Bulkley",
+  "yield-stress",
+  "capillary-viscometry",
+  "Bingham-plastic",
+  "Weissenberg-Rabinowitsch",
+  "history-of-science",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+plot = [
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+]
+book = [
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+  "sympy>=1.12",
+  "jupyter>=1.0",
+  "nbformat>=5.9",
+  "nbclient>=0.8",
+  "ipykernel>=6.25",
+]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.4",
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+  "sympy>=1.12",
+  "nbformat>=5.9",
+  "nbclient>=0.8",
+  "ipykernel>=6.25",
+]
+
+[project.urls]
+Homepage = "https://ktwyw.github.io/hb1926/"
+Repository = "https://github.com/ktwyw/hb1926"
+Issues = "https://github.com/ktwyw/hb1926/issues"
+"Author Profile" = "https://research.nu.edu.kz/en/persons/yanwei-wang/"
+ORCID = "https://orcid.org/0000-0002-8488-9833"
+
+[tool.setuptools.packages.find]
+include = ["hb1926*"]
+
+[tool.setuptools.package-data]
+hb1926 = ["_data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+  "error::RuntimeWarning",
+]
+
+[tool.ruff]
+line-length = 108
+target-version = "py310"
+extend-exclude = ["notebooks", "solutions", "_build", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E741"]

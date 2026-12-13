@@ -1,0 +1,75 @@
+name: Tests and Notebook Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  minimal-wheel:
+    name: Minimal NumPy/SciPy wheel (no matplotlib/pandas)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel and test in isolated NumPy/SciPy venv
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist
+          python -m venv /tmp/min_venv
+          /tmp/min_venv/bin/pip install --upgrade pip numpy scipy
+          /tmp/min_venv/bin/pip install --no-deps dist/*.whl
+          cd /tmp
+          /tmp/min_venv/bin/python -c "
+          import sys, numpy as np, hb1926
+          assert 'matplotlib' not in sys.modules
+          assert 'pandas' not in sys.modules
+          assert len(hb1926.load_table3()) == 113
+          assert len(hb1926.load_table4()) == 22
+          q_cf = hb1926.hb_capillary_flow_cm3_s(180.0, 0.0689, 24.48, 0.85, 0.025, 0.75)
+          q_gl = hb1926.hb_capillary_flow_cm3_s(180.0, 0.0689, 24.48, 0.85, 0.025, 0.75, method='gauss_legendre')
+          assert np.isclose(q_cf, q_gl, rtol=1e-13)
+          print('Minimal wheel verified:', hb1926.__version__, float(q_cf))
+          "
+
+  verify:
+    name: Verify (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[book,dev]"
+      - name: Lint Python sources with Ruff
+        run: ruff check hb1926 lessons solution_lessons tools docs tests
+      - name: Run pytest suite
+        run: pytest -q
+      - name: Run 3-tier stratified validation
+        run: python docs/validate.py --no-write --strict
+      - name: Verify deterministic notebook source sync and stored outputs
+        run: |
+          python tools/build_notebooks.py --check
+          python tools/check_notebooks.py
+      - name: Fresh in-kernel execution of all 10 notebooks (Ubuntu Python 3.12)
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        run: python tools/execute_inprocess.py

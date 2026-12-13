@@ -49,7 +49,7 @@ where
 
 -   $L$ = effective length of capillary, cm. = measured length + Couette correction. With long capillaries the Couette correction may be neglected.
 
--   $g$ = acceleration of gravity = 981 cm. per sec.{sup}`2`
+-   $g$ = acceleration of gravity = 981 cm. per sec.{sup}`2`.[^tg]
 
 -   $P_m$ = pressure in grams per sq. cm., calculated from the manometer reading.
 
@@ -147,12 +147,8 @@ Fig. 1.—Variation in relative time of flow with the concentration.
 |  | 0.793 | 19.56 |
 |  | 0.993 | 36.0 |
 |  | 1.190 | 55.5 |
-:::
 
-:::{div}
-:class: trnote
-
-[Tr.] In the German heading of this table the second author’s name is misprinted “Bulkey.” The ASTM paper has no counterpart of this table; its Table I is the present Table II.
+[Tr.] In the German heading of this table (and in the legend of Fig. 1 on p. 292) the second author’s name is misprinted “Bulkey.” The ASTM paper has no counterpart of this table; its Table I is the present Table II.
 :::
 
 <span class="pg">[293]</span> The values given by Kirchhof[^a6] show lower times of flow than any solution of van Rossem; this may be due either to the poor quality of the rubber used by Kirchhof or to his use of too high rates of flow in the tests. He chose a pressure of 60 cm. of water because for this and higher pressures the time of flow of a given liquid in his viscometer was practically independent of the pressure.[^t6]
@@ -193,10 +189,6 @@ The corrected pressure $P$, as defined by Eq. 3, should be used as abscissa in p
 | $l$, cm | 12.3 | 10.3 | 10.0 | 14.6 |
 | $Q$, c.c. | 2.740 | 2.325 | 3.970 | 3.985 |
 | $d^4/l$, c.c. | 0.00000351 | 0.00000482 | 0.0000107 | 0.00000153 |
-:::
-
-:::{div}
-:class: trnote
 
 [Tr.] Table I of the ASTM paper, which gives the rows $d$, $l$ and “$qt$, cc” ($=Q$) but not $d^4/l$. The printed values of $d^4/l$ agree with $d$ and $l$ to within 1 per cent.
 :::
@@ -278,10 +270,6 @@ Fig. 3.—Flow-pressure curves, Bingham viscometer No. 3.
 |  | 112.1 | 0.251 |  | 146.9 | 0.211 |  | 124.4 | 0.021 |
 |  | 96.0 | 0.205 |  | 133.4 | 0.190 |  |  |  |
 |  | 80.9 | 0.165 |  | 117.2 | 0.163 |  |  |  |
-:::
-
-:::{div}
-:class: trnote
 
 [Tr.] No counterpart in the ASTM paper. The units of flow are printed “ccm/sec$^{-1}$” in the German, a slip for c.c. per sec. The table is set here in three column blocks, which break at other rows than those of the original; a concentration in parentheses marks a series continued from the block to its left. The pressure 87.4 in the 0.800 per cent series is damaged in the print. As a check on the transcription, each point was put into Eq. 12 with $n$, $K$ and $d^4/l$ from Tables II and IV: the median value of $I$ for each solution agrees with Table IV to within 2.4 per cent.
 :::
@@ -305,7 +293,7 @@ Fig. 4.—Variation of yield shear value with the concentration.
 
 Fig. 5.—Variation of stiffness and mobility with the concentration.
 
-[Tr.] Redrawn by digitising the printed figure. Mobility $1/S$ (full lines) is read on the left axis and stiffness $S$ (dashed lines) on the right axis; one legend serves both sets of points. The mobility lines are smooth curves through the points; the stiffness lines are least-squares straight lines through the origin for each viscometer. Points hidden behind other markers in the print are left out. Fig. 4 of the ASTM paper.
+[Tr.] Redrawn by digitising the printed figure. Mobility $1/S$ (full lines) is read on the left axis and stiffness $S$ (dashed lines) on the right axis; one legend serves both sets of points. The mobility lines are smooth curves through the points; the stiffness lines are least-squares straight lines through the origin for each viscometer. Points hidden behind other markers in the German print are left out; the Bingham No. 3 stiffness point at 1.107 per cent ($S \approx 0.0895$), present in Fig. 4 of the ASTM paper (p. 626), is also included after the ASTM print (it was omitted by the German draughtsman when the axis was cropped below 0.095). Fig. 4 of the ASTM paper.
 :::
 
 <span class="pg">[297]</span>
@@ -406,12 +394,8 @@ Fig. 7.—Variation of $n$ and $I$ with the concentration.
 | 0.692 | 1.23 | 0.00755 | 0 |
 | 1.004 | 1.33 | 0.02648 | 10 |
 | 1.190 | 1.42 | 0.06902 | 15 |
-:::
 
-:::{div}
-:class: trnote
-
-[Tr.] No counterpart in the ASTM paper. The value of $I$ for 1.210 per cent in viscometer No. 3 could be read as 0.05714 or 0.06714 in the print; the data of Table III give 0.066, so 0.06714 is used.
+[Tr.] No counterpart in the ASTM paper. The value of $I$ for 1.210 per cent in viscometer No. 3 could be read as 0.05714 or 0.06714 in the print; the data of Table III give 0.066, and both Fig. 7 (p. 298) and Fig. 6 of the ASTM paper (p. 628) plot the 1.21 per cent triangle at $I \approx 0.067$, confirming 0.06714.
 :::
 
 <span class="pg">[299]</span> If, however, the properties of the material or the conditions of test are such that a change in the type of flow occurs at a certain pressure, as was observed by Green for paints,[^a16] it is clear that Eq. 12 is not applicable, since this equation can be applied only when the flow is of a uniform type throughout the whole range of pressures considered.
@@ -459,7 +443,8 @@ In the method of identifying consistency by yield shear value and stiffness, onl
 [^a15]: Wo. Ostwald, Koll.-Zeitschr. **36**, 99 (1925).
 [^a16]: H. Green, Proc. A. S. T. M. **20**, part 2, 477 (1920).
 [^t1]: [Tr.] This is an English translation of the German version, *Kolloid-Zeitschrift* **39**, 291–300 (1926), doi:[10.1007/BF01432034](https://link.springer.com/article/10.1007/BF01432034). Hensel translated the authors’ English manuscript into German. The authors’ own English paper, “Measurement of Consistency as Applied to Rubber-Benzene Solutions,” appeared in *Proceedings, Am. Soc. Testing Mats.*, Vol. 26, Part II, p. 621 (1926) (scan: [HathiTrust, uc1.b4288490](https://babel.hathitrust.org/cgi/pt?id=uc1.b4288490&seq=629)). The two versions differ in arrangement and in several passages; the ASTM paper has no Tables I, III and IV and no Fig. 2. The notes marked [Tr.] point out these differences.
-[^t2]: [Tr.] The ASTM paper cites instead E. C. Bingham, “The Variable-Pressure Method for the Measurement of Viscosity,” Proceedings, Am. Soc. Testing Mats., Vol. XVIII, Part II, p. 373 (1918), and adds that the Bingham instrument “was used later in order to get more accurate results.”
+[^t2]: [Tr.] In the German print on p. 291 the superscripts 2) and 3) are omitted in the body text although the footnotes appear at the foot of the page; they are placed here where the corresponding citations stand in the ASTM paper. For footnote 5 (here 5) the ASTM paper cites instead E. C. Bingham, “The Variable-Pressure Method for the Measurement of Viscosity,” Proceedings, Am. Soc. Testing Mats., Vol. XVIII, Part II, p. 373 (1918), and adds that the Bingham instrument “was used later in order to get more accurate results.”
+[^tg]: [Tr.] Printed “981 cm/sec$^{-2}$” in the German, a slip for cm. per sec.$^2$ (compare “ccm/sec$^{-1}$” in Table III).
 [^t3]: [Tr.] In the ASTM paper Eqs. 1–3 are combined into one, numbered (1): $\mu=C\bigl(P_m+h_0\rho-B\rho/Ct^2\bigr)t=CPt$. The ASTM paper does not print the definitions of $B$ and $C$.
 [^t4]: [Tr.] German *ungemahlenem, gebleichtem Crepe* (“unground, bleached crepe”) is rendered by the ASTM paper’s “unmilled pale crepe rubber.”
 [^t5]: [Tr.] So the German (*für Gummilösungen verschiedener Konzentration*). The ASTM paper says “typical graphs for different grades of rubber,” which fits the figure better: each dotted line is a graph against concentration.
@@ -472,11 +457,11 @@ In the method of identifying consistency by yield shear value and stiffness, onl
 [^t12]: [Tr.] Eq. 7 is Eq. 3 of the ASTM paper. The remark that Eq. 7 cannot be derived exactly from a Bingham law without wall slip has no counterpart there.
 [^t13]: [Tr.] The sentence on the polar colloid has no counterpart in the ASTM paper.
 [^t14]: [Tr.] The German is firmer than the ASTM paper, which reads: “In the light of present knowledge it seems quite possible that any one method or equation for expressing the consistency of a plastic material may not have universal application. Indeed, each separate class of materials may demand individual treatment.”
-[^t15]: [Tr.] Eq. 8 is Eq. 4 of the ASTM paper, which also writes it as $q=k'(gP)^n$. Since $k$ is the value of $q$ at $P=1$, it is read where the line meets the ordinate $\log P=0$; “axis of abscissas” is the German wording.
+[^t15]: [Tr.] Eq. 8 is Eq. 4 of the ASTM paper, which also writes it as $q=k'(gP)^n$. Since $k$ is the value of $q$ at $P=1$, it is read where the line meets the axis of ordinates ($\log P=0$); “axis of abscissas” is the German wording.
 [^t16]: [Tr.] In Eq. 9a the denominator is printed “$n+3\cdot2^{2n+3}$”; it must be read as $(n+3)\cdot2^{2n+3}$, which is what Dryden’s assumption gives for a capillary. Dryden’s note, Eq. 9 and the Farrow–Lowe constant $(\mu)$ do not appear in the ASTM paper.
 [^t17]: [Tr.] The year in this reference to Green (1926 in the print) should be 1920, as in the authors’ later reference to the same volume; Vol. 20 of the Proceedings is that of 1920. The ASTM paper cites the same paper of Green at p. 451 (1920).
 [^t18]: [Tr.] The German prints the initial pressure in Eqs. 10 and 12, and in the Summary, with the same lower-case $k$ as the constant of Eq. 8; the text and Table IV call it $K$. The capital is used here throughout. Eq. 10 corresponds to Eq. 5 of the ASTM paper, $q=k''(gP-A)^n$, where the initial pressure is called $A$.
-[^t19]: [Tr.] Eq. 11 is reproduced as printed, with $t$ on both sides. This paragraph has no counterpart in the ASTM paper.
+[^t19]: [Tr.] Eq. 11 is reproduced as printed, with $t$ on both sides and without the driving pressure $P$ (an apparent garble in the 1926 manuscript of Wo. Ostwald’s flow-time equation, Koll.-Zeitschr. **36**, 99, 1925). This paragraph has no counterpart in the ASTM paper.
 [^t20]: [Tr.] Eq. 12 is Eq. 6 of the ASTM paper, printed there as $d^4(P-K)^n/(lq)=I$.
 [^t21]: [Tr.] The German reads *mit strömendem Ausströmungskoeffizienten*, evidently a misprint for *steigendem* (“increasing”). The paragraph has no counterpart in the ASTM paper.
 [^t22]: [Tr.] This paragraph has no counterpart in the ASTM paper. Farrow and Lowe used $(\mu)$ rather than $I$; the German writes $I$ here.

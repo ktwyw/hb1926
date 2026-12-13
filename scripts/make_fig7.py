@@ -18,7 +18,20 @@ for v in ["O1", "O2", "B3", "B2"]:
     mark(ax, g.conc_pct, g.I, v); mark(ax2, g.conc_pct, g.n, v)
 ax.set(xlim=(-0.03, 1.3), ylim=(0, 0.10), xlabel=T("Concentration (per cent)"), ylabel=r"$I=\dfrac{d^4}{L}\cdot\dfrac{(P-K)^n}{q}$")
 ax2.set(ylim=(1.0, 1.55)); ax2.set_ylabel(T("Exponent, $n$")); ax2.grid(False)
-ax.text(0.27, 0.050, T("Exponent $n$ (dashed line)"), fontsize=7.5, color=INK2, rotation=0)
-ax.text(0.50, 0.0125, T("$I$ (full line)"), fontsize=7.5, color=INK2)
+
+# Place the n callout in the open band (x in [0.06, 0.54], y_right in [1.26, 1.33]) with a crisp leader to the dashed fit
+x_target = 0.50
+y_target = a * x_target + b
+ax2.annotate(
+    T("Exponent $n$\n(dashed line)"),
+    xy=(x_target, y_target),
+    xytext=(0.06, 1.30),
+    fontsize=7.5,
+    color=INK2,
+    ha="left",
+    va="center",
+    arrowprops=dict(arrowstyle="-", lw=0.6, color=INK2, shrinkA=2, shrinkB=2),
+)
+ax.text(0.48, 0.015, T("$I$ (full line)"), fontsize=7.5, color=INK2)
 ax.legend(loc="upper left")
 save(fig, "fig7")

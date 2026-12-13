@@ -13,8 +13,16 @@ for (v, c), g in d.groupby(["viscometer", "conc_pct"]):
     xs, ys = smooth(np.r_[0, g.P_g_per_cm2], np.r_[0, g.q_cm3_per_s])
     ax.plot(xs, ys, color=INSTR[v]["color"], lw=1.2)
     mark(ax, g.P_g_per_cm2, g.q_cm3_per_s, v, label=INSTR[v]["label"] if c == 0.793 else None)
-    off = {("O2", 0.793): (3, 0), ("O1", 0.793): (-4, 9), ("O2", 0.993): (3, 0), ("O1", 0.993): (4, -7), ("O2", 1.190): (3, 1), ("O1", 1.190): (4, -3)}[(v, c)]
-    ax.annotate(f"{c:.3f}", (xs[-1], ys[-1]), xytext=off, textcoords="offset points", fontsize=7.5, color=INSTR[v]["text"], ha="right" if off[0] < 0 else "left", va="center")
+    off, ha = {
+        ("O2", 0.793): ((3, 0), "left"),
+        ("O1", 0.793): ((0, 7), "center"),
+        ("O2", 0.993): ((3, 0), "left"),
+        ("O1", 0.993): ((4, -7), "left"),
+        ("O2", 1.190): ((3, 1), "left"),
+        ("O1", 1.190): ((4, -3), "left"),
+    }[(v, c)]
+    ax.annotate(dec_str(f"{c:.3f}"), (xs[-1], ys[-1]), xytext=off, textcoords="offset points",
+                fontsize=7.5, color=INSTR[v]["text"], ha=ha, va="center")
 ax.set(xlim=(0, 272), ylim=(0, 0.29), xlabel=T("Pressure (g. per sq. cm.)"), ylabel=T("Flow (c.c. per sec.)"))
 ax.legend(loc="upper left")
 save(fig, "fig2")

@@ -1,20 +1,25 @@
-# Build the book with MyST and publish it on GitHub Pages.
-# The PDFs in exports/ are built locally (they need XeLaTeX and the fonts named in
-# templates/hb1926-paper) and committed; this workflow only builds the web pages.
+# Validate scientific notebooks and deploy the MyST book to GitHub Pages.
+# The XeLaTeX PDFs in exports/ are built locally with TeX Gyre Schola, FreeSerif,
+# Latin Modern Math, and Noto Serif CJK SC and committed to the repository.
 name: Deploy book to GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 env:
   BASE_URL: /${{ github.event.repository.name }}
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   deploy:
     environment:
@@ -24,6 +29,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify package, validation gates, and executed notebooks
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[book,dev]"
+          pytest -q
+          python docs/validate.py --no-write --strict
+          python tools/build_notebooks.py --check
+          python tools/check_notebooks.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22.x

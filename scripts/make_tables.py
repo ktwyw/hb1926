@@ -16,31 +16,35 @@ H = {
             O1="Ostwald No. 1", O2="Ostwald No. 2", B3="Bingham No. 3", B2="Bingham No. 2",
             conc="Conc., per cent", P="Pressure, g. per sq. cm", q="Flow, c.c. per sec.",
             visc="Bingham viscometer No.", n="Exponent, $n$", I="$I$", K="Initial pressure, $K$, g. per sq. cm",
-            concfull="Concentration, per cent", dia="diameter", Ostw="Ostwald viscometer No.", qt="$Q$, c.c."),
+            concfull="Concentration, per cent", dia="diameter", Ostw="Ostwald viscometer No.", qt="$Q$, c.c.",
+            cm="cm", sep=", ", num_suf=""),
  "zh": dict(rubber="橡胶，%", rel="相对黏度", vr="范·罗瑟姆的试验",
-            kh="基希霍夫（苯：18 °C 下 7.6 秒）",
-            hb="赫歇尔和巴克利的试验", o1="赫歇尔和巴克利，奥斯特瓦尔德 1 号（苯：30 °C 下 17.4 秒）",
-            o2="赫歇尔和巴克利，奥斯特瓦尔德 2 号（苯：30 °C 下 12.3 秒）",
+            kh="基希霍夫（苯：18 °C，64.4 °F 下 7.6 秒）",
+            hb="赫歇尔和巴克利的试验", o1="赫歇尔和巴克利，奥斯特瓦尔德 1 号（苯：30 °C，86 °F 下 17.4 秒）",
+            o2="赫歇尔和巴克利，奥斯特瓦尔德 2 号（苯：30 °C，86 °F 下 12.3 秒）",
             O1="奥斯特瓦尔德 1 号", O2="奥斯特瓦尔德 2 号", B3="宾汉 3 号", B2="宾汉 2 号",
             conc="浓度，%", P="压力，g/cm²", q="流量，cm³/s",
             visc="宾汉黏度计", n="指数 $n$", I="$I$", K="初始压力 $K$，g/cm²",
-            concfull="浓度，%", dia="直径", Ostw="奥斯特瓦尔德黏度计", qt="$Q$，cm³"),
+            concfull="浓度，%", dia="直径", Ostw="奥斯特瓦尔德黏度计", qt="$Q$，cm³",
+            cm="cm", sep="，", num_suf=" 号"),
  "ru": dict(rubber="Каучук, %", rel="Относительная вязкость", vr="Опыты ван Россема",
-            kh="Кирхгоф (бензол: 7,6 с при 18 °C)",
-            hb="Опыты Гершеля и Балкли", o1="Гершель и Балкли, Оствальд № 1 (бензол: 17,4 с при 30 °C)",
-            o2="Гершель и Балкли, Оствальд № 2 (бензол: 12,3 с при 30 °C)",
+            kh="Кирхгоф (бензол: 7,6 с при 18 °C, 64,4 °F)",
+            hb="Опыты Гершеля и Балкли", o1="Гершель и Балкли, Оствальд № 1 (бензол: 17,4 с при 30 °C, 86 °F)",
+            o2="Гершель и Балкли, Оствальд № 2 (бензол: 12,3 с при 30 °C, 86 °F)",
             O1="Оствальд № 1", O2="Оствальд № 2", B3="Бингам № 3", B2="Бингам № 2",
             conc="Конц., %", P="Давление, г/см²", q="Расход, см³/с",
             visc="Вискозиметр Бингама №", n="Показатель $n$", I="$I$", K="Начальное давление $K$, г/см²",
-            concfull="Концентрация, %", dia="диаметр", Ostw="Вискозиметр Оствальда №", qt="$Q$, см³"),
+            concfull="Концентрация, %", dia="диаметр", Ostw="Вискозиметр Оствальда №", qt="$Q$, см³",
+            cm="см", sep=", ", num_suf=""),
  "kk": dict(rubber="Каучук, %", rel="Салыстырмалы тұтқырлық", vr="Ван Россем тәжірибелері",
-            kh="Кирхгоф (бензол: 18 °C кезінде 7,6 с)",
-            hb="Гершель мен Балкли тәжірибелері", o1="Гершель мен Балкли, Оствальд № 1 (бензол: 30 °C кезінде 17,4 с)",
-            o2="Гершель мен Балкли, Оствальд № 2 (бензол: 30 °C кезінде 12,3 с)",
+            kh="Кирхгоф (бензол: 18 °C, 64,4 °F кезінде 7,6 с)",
+            hb="Гершель мен Балкли тәжірибелері", o1="Гершель мен Балкли, Оствальд № 1 (бензол: 30 °C, 86 °F кезінде 17,4 с)",
+            o2="Гершель мен Балкли, Оствальд № 2 (бензол: 30 °C, 86 °F кезінде 12,3 с)",
             O1="Оствальд № 1", O2="Оствальд № 2", B3="Бингам № 3", B2="Бингам № 2",
             conc="Конц., %", P="Қысым, г/см²", q="Шығын, см³/с",
             visc="Бингам вискозиметрі №", n="Дәреже көрсеткіші $n$", I="$I$", K="Бастапқы қысым $K$, г/см²",
-            concfull="Концентрация, %", dia="диаметрі", Ostw="Оствальд вискозиметрі №", qt="$Q$, см³"),
+            concfull="Концентрация, %", dia="диаметрі", Ostw="Оствальд вискозиметрі №", qt="$Q$, см³",
+            cm="см", sep=", ", num_suf=""),
 }
 DEC = {"en": ".", "zh": ".", "ru": ",", "kk": ","}   # decimal separator of the language
 
@@ -68,8 +72,8 @@ def table2(h, lang):
     t = pd.read_csv(DATA / "table2_viscometers.csv").set_index("viscometer")
     cols = ["O1", "O2", "B3", "B2"]
     out = [row([""] + [h[c] for c in cols]), "|:--|--:|--:|--:|--:|"]
-    out.append(row(["$d$, cm"] + [dec(f"{t.d_cm[c]:.4f}", lang) for c in cols]))
-    out.append(row(["$l$, cm"] + [dec(f"{t.l_cm[c]:.1f}", lang) for c in cols]))
+    out.append(row([f"$d${h['sep']}{h['cm']}"] + [dec(f"{t.d_cm[c]:.4f}", lang) for c in cols]))
+    out.append(row([f"$l${h['sep']}{h['cm']}"] + [dec(f"{t.l_cm[c]:.1f}", lang) for c in cols]))
     out.append(row([h["qt"]] + [dec(f"{t.Q_cm3[c]:.3f}", lang) for c in cols]))
     out.append(row([h["qt"].replace("$Q$", "$d^4/l$")] +
                    [dec(np.format_float_positional(t.d4_over_l_cm3_printed[c], trim="-"), lang) for c in cols]))
@@ -112,7 +116,7 @@ def table4(h, lang):
     names = {"O1": (h["Ostw"], 1), "O2": (h["Ostw"], 2), "B3": (h["visc"], 3), "B2": (h["visc"], 2)}
     for v in ["O1", "O2", "B3", "B2"]:
         nm, num = names[v]
-        out.append(row([f"**{nm} {num}, {h['dia']} = {dec(f'{d.d_cm[v]:.4f}', lang)} cm**", "", "", ""]))
+        out.append(row([f"**{nm} {num}{h['num_suf']}{h['sep']}{h['dia']} = {dec(f'{d.d_cm[v]:.4f}', lang)} {h['cm']}**", "", "", ""]))
         for _, r in t[t.viscometer == v].iterrows():
             out.append(row([dec(f"{r.conc_pct:.3f}", lang), dec(f"{r.n:.2f}", lang), dec(f"{r.I:.5f}", lang), f"{int(r.K_g_per_cm2)}"]))
     return "\n".join(out)
