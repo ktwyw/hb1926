@@ -1,0 +1,32 @@
+source,rubber_pct,relative_time_of_flow
+van Rossem,0.1,1.7
+van Rossem,0.2,2.9
+van Rossem,0.22,3.2
+van Rossem,0.25,3.8
+van Rossem,0.3,4.6
+van Rossem,0.4,7.2
+van Rossem,0.43,8.5
+van Rossem,0.45,9.0
+van Rossem,0.5,10.8
+van Rossem,0.6,15.6
+van Rossem,0.7,22.2
+van Rossem,0.8,31.4
+van Rossem,0.87,39.5
+van Rossem,0.9,42.8
+van Rossem,1.0,61.8
+Kirchhof,0.5,2.1
+Kirchhof,1.0,4.7
+Kirchhof,2.0,23.7
+Kirchhof,3.0,97.4
+"Herschel and Bulkley, Ostwald No. 1",0.204,2.49
+"Herschel and Bulkley, Ostwald No. 1",0.401,5.69
+"Herschel and Bulkley, Ostwald No. 1",0.585,10.55
+"Herschel and Bulkley, Ostwald No. 1",0.793,20.5
+"Herschel and Bulkley, Ostwald No. 1",0.993,37.4
+"Herschel and Bulkley, Ostwald No. 1",1.19,57.8
+"Herschel and Bulkley, Ostwald No. 2",0.204,2.49
+"Herschel and Bulkley, Ostwald No. 2",0.401,5.6
+"Herschel and Bulkley, Ostwald No. 2",0.585,10.47
+"Herschel and Bulkley, Ostwald No. 2",0.793,19.56
+"Herschel and Bulkley, Ostwald No. 2",0.993,36.0
+"Herschel and Bulkley, Ostwald No. 2",1.19,55.5

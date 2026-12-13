@@ -1,0 +1,38 @@
+# Build the book with MyST and publish it on GitHub Pages.
+# The PDFs in exports/ are built locally (they need XeLaTeX and the fonts named in
+# templates/hb1926-paper) and committed; this workflow only builds the web pages.
+name: Deploy book to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+env:
+  BASE_URL: /${{ github.event.repository.name }}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Install MyST
+        run: npm install -g mystmd
+      - name: Build HTML
+        run: myst build --html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_build/html
+      - id: deployment
+        uses: actions/deploy-pages@v4

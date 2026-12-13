@@ -1,0 +1,64 @@
+version: 1
+project:
+  id: hb1926
+  title: "Herschel and Bulkley (1926): The English and German Papers, with Translations and Recomputations"
+  short_title: Herschel and Bulkley (1926)
+  description: The two 1926 papers of W. H. Herschel and R. Bulkley on consistency measurements of rubber-benzene solutions — transcription, translations into English, Chinese, Russian and Kazakh, data, redrawn figures and executed notebooks.
+  keywords: [Herschel–Bulkley model, rheology, yield stress, history of rheology, capillary viscometry, translation]
+  authors:
+    - name: Yanwei Wang
+      orcid: 0000-0002-8488-9833
+      email: yanwei.wang@nu.edu.kz
+      affiliations:
+        - School of Engineering, Nazarbayev University, Astana, Kazakhstan
+  github: https://github.com/ktwyw/hb1926
+  license:
+    content: CC-BY-4.0
+    code: MIT
+  numbering: false
+  toc:
+    - file: index.md
+    - title: About this edition
+      children:
+        - file: front/about.md
+        - file: front/conventions.md
+        - file: front/copyright.md
+        - file: front/cite.md
+    - title: The English paper (ASTM, 1926)
+      children:
+        - file: papers/en-astm/index.md
+    - title: The German paper (Kolloid-Z., 1926)
+      children:
+        - file: papers/en-from-german/index.md
+    - title: 中文译本
+      children:
+        - file: papers/zh-from-english/index.md
+        - file: papers/zh-from-german/index.md
+        - file: compare/differences_zh.md
+    - title: Русский перевод
+      children:
+        - file: papers/ru-from-english/index.md
+        - file: papers/ru-from-german/index.md
+        - file: compare/differences_ru.md
+    - title: Қазақша аударма
+      children:
+        - file: papers/kk-from-english/index.md
+        - file: papers/kk-from-german/index.md
+        - file: compare/differences_kk.md
+    - title: The two versions side by side
+      children:
+        - file: compare/correspondence.md
+        - file: compare/glossary.md
+    - title: Learning by computing
+      children:
+        - file: notebooks/01_tables_and_checks.ipynb
+        - file: notebooks/02_dryden_footnote.ipynb
+        - file: notebooks/03_modern_replot.ipynb
+        - file: notebooks/04_vocabulary.ipynb
+    - file: references.md
+site:
+  template: book-theme
+  title: Herschel and Bulkley (1926)
+  options:
+    style: ./site.css
+    folders: true

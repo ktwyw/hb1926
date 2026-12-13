@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=14.5cm,top=2.6cm,bottom=2.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+[# if options.lang == "zh" #]
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\setmathfont{Latin Modern Math}
+[# elif options.lang == "ru" #]
+\usepackage[russian]{babel}
+\setmainfont{FreeSerif}
+\setmathfont{Latin Modern Math}
+[# elif options.lang == "kk" #]
+\usepackage{babel}
+\babelprovide[import, main, hyphenrules=russian]{kazakh}
+\setmainfont{FreeSerif}
+\setmathfont{Latin Modern Math}
+[# else #]
+\setmainfont{TeX Gyre Schola}
+\setmathfont{Latin Modern Math}
+\setmathfont{TeX Gyre Schola Italic}[range={it/{Latin,latin}}]
+\setmathfont{TeX Gyre Schola}[range={up/{Latin,latin,num}}]
+[# endif #]
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\small}
+\AtBeginEnvironment{tabular}{\footnotesize\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.05}}
+\usepackage{sectsty}
+\allsectionsfont{\raggedright}
+\AtBeginDocument{\sloppy\hbadness=10000}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelformat=empty,justification=centering}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1.5em}
+\linespread{1.05}
+
+[- IMPORTS -]
+
+\begin{document}
+\begin{center}
+{\Large\bfseries [-doc.title-]\par}
+[# if doc.subtitle #]\vspace{6pt}{\small [-doc.subtitle-]\par}[# endif #]
+\end{center}
+\vspace{8pt}
+
+[- CONTENT -]
+
+\end{document}

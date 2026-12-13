@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this edition, please cite it as below, together with the original papers."
+title: "Herschel and Bulkley (1926): The English and German Papers, with Translations and Recomputations"
+type: dataset
+authors:
+  - family-names: Wang
+    given-names: Yanwei
+    email: yanwei.wang@nu.edu.kz
+    orcid: "https://orcid.org/0000-0002-8488-9833"
+    affiliation: "School of Engineering, Nazarbayev University, Astana, Kazakhstan"
+repository-code: "https://github.com/ktwyw/hb1926"
+url: "https://ktwyw.github.io/hb1926/"
+license: CC-BY-4.0
+date-released: 2026-12-13
+keywords:
+  - Herschel–Bulkley model
+  - rheology
+  - history of science
+  - capillary viscometry
+  - translation
+references:
+  - type: article
+    authors:
+      - family-names: Herschel
+        given-names: Winslow H.
+        affiliation: "U.S. Bureau of Standards, Washington, D.C."
+      - family-names: Bulkley
+        given-names: Ronald
+        affiliation: "U.S. Bureau of Standards, Washington, D.C."
+    title: "Measurement of Consistency as Applied to Rubber-Benzene Solutions"
+    journal: "Proceedings of the American Society for Testing Materials"
+    volume: 26
+    issue: "Part II"
+    start: 621
+    end: 633
+    year: 1926
+    url: "https://babel.hathitrust.org/cgi/pt?id=uc1.b4288490&seq=629"
+    notes: >-
+      Paper pp. 621-629; discussion at the 1926 annual meeting and the authors'
+      written closure pp. 630-633. Presented at the Society's twenty-ninth
+      annual meeting, Atlantic City, New Jersey, 21-25 June 1926. Volume
+      titled Proceedings of the Twenty-Ninth Annual Meeting, Volume 26,
+      Part II, Technical Papers (Philadelphia, 1926). Published by permission of the Director of the Bureau of
+      Standards, U.S. Department of Commerce. No DOI; scan in full view at
+      HathiTrust, item uc1.b4288490, page images 629-641.
+  - type: article
+    authors:
+      - family-names: Herschel
+        given-names: Winslow H.
+      - family-names: Bulkley
+        given-names: Ronald
+    translators:
+      - family-names: Hensel
+        given-names: Walter
+        city: Leipzig
+    title: "Konsistenzmessungen von Gummi-Benzollösungen"
+    journal: "Kolloid-Zeitschrift"
+    issn: "0368-6590"
+    publisher:
+      name: "Verlag von Theodor Steinkopff"
+    volume: 39
+    issue: "4"
+    start: 291
+    end: 300
+    year: 1926
+    month: 8
+    doi: 10.1007/BF01432034
+    notes: >-
+      Received 2 April 1926. German translation by Walter Hensel of the
+      authors' English manuscript. Issue date August 1926, as on the article's
+      page at Springer Nature and in the Crossref record of the DOI. Now
+      distributed by Springer Nature; the journal is now Colloid and Polymer
+      Science.

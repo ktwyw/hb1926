@@ -1,0 +1,32 @@
+myst: v1
+title: HB1926 paper
+description: A4 article layout for the 1926 Herschel–Bulkley texts, with fonts for English, Chinese, Russian and Kazakh (XeLaTeX).
+version: '1.0.0'
+license: MIT
+doc:
+  - id: title
+    required: true
+  - id: subtitle
+options:
+  - id: lang
+    type: string
+    description: Language of the text (en, zh, ru, kk); selects the fonts.
+    default: en
+build:
+  engine: -xelatex
+files:
+  - template.tex
+packages:
+  - fontspec
+  - unicode-math
+  - geometry
+  - graphicx
+  - caption
+  - booktabs
+  - longtable
+  - xcolor
+  - hyperref
+  - enumitem
+  - etoolbox
+  - sectsty
+  - babel

@@ -1,0 +1,36 @@
+---
+title: References
+---
+
+## The 1926 papers
+
+- Herschel, W. H. and Bulkley, R., "Measurement of consistency as applied to rubber-benzene solutions," *Proc. Am. Soc. Testing Mats.* **26**, Part II, 621–633 (1926), including discussion.
+- Herschel, W. H. and Bulkley, R., "Konsistenzmessungen von Gummi-Benzollösungen," *Kolloid-Zeitschrift* **39**, 291–300 (1926), [doi:10.1007/BF01432034](https://link.springer.com/article/10.1007/BF01432034).
+
+## Works cited in the 1926 papers
+
+As printed in the papers, in alphabetical order.
+
+- Bingham, E. C., "An investigation of the laws of plastic flow," Bureau of Standards Scientific Paper No. 278 (1916) [*Bull. Bur. Standards* **13**, 309].
+- Bingham, E. C., "The variable-pressure method for the measurement of viscosity," *Proc. Am. Soc. Testing Mats.* **18**, Part II, 373 (1918).
+- Bingham, E. C., *Fluidity and Plasticity* (McGraw-Hill, New York, 1922).
+- Bingham, E. C., in *The Theory and Application of Colloidal Behavior*, R. H. Bogue (ed.), Vol. 1, p. 441 (1924).
+- Bingham, E. C., *Colloid Symposium Monograph* **2**, 109 (1925).
+- Bingham, E. C. and Green, H., "Paint, a plastic material and not a viscous liquid; the measurement of its mobility and yield value," *Proc. Am. Soc. Testing Mats.* **19**, Part II, 640 (1919).
+- Bingham, E. C. and Jackson, R. F., Bureau of Standards Scientific Paper No. 298 (1917).
+- Bingham, E. C. and Murray, H. A., Jr., "A new combined viscometer and plastometer," *Proc. Am. Soc. Testing Mats.* **23**, Part II, 655 (1923).
+- Farrow, F. D. and Lowe, G. M., *J. Textile Inst.* **14**, T414 (1923).
+- Green, H., "Further development of the plastometer and its practical application to research and routine problems," *Proc. Am. Soc. Testing Mats.* **20**, Part II, 451 (1920).
+- Green, H. and Haslam, G. S., *Ind. Eng. Chem.* **17**, 726 (1925).
+- Hall, F. P., U.S. Bureau of Standards Technologic Paper No. 234 (1923).
+- Hatschek, E., *Kolloid-Z.* **11**, 284 (1912).
+- Herschel, W. H., "Consistency of rubber benzene solutions," *Ind. Eng. Chem.* **16**, 927 (1924).
+- Herschel, W. H. and Bulkley, R., *J. Phys. Chem.* **29**, 1217 (1925).
+- Kirchhof, F., *Kolloid-Z.* **15**, 30 (1914).
+- Nutting, P. G., "A study of elastic viscous deformation," *Proc. Am. Soc. Testing Mats.* **21**, 1162 (1921).
+- Ostwald, Wo., *Kolloid-Z.* **36**, 99 (1925).
+- Porst, C. E. G. and Moskowitz, M., *Ind. Eng. Chem.* **15**, 166 (1923).
+- Porter, P. K. and Gruse, W. A., *Ind. Eng. Chem.* **17**, 953 (1925).
+- Report of Sub-Committee on Consistency, Plasticity, etc., *Proc. Am. Soc. Testing Mats.* **26**, Part I, 516 (1926).
+- van Rossem, A., *Kolloidchem. Beih.* **10**, 83 (1918–19).
+- Whitby, G. S., in *The Theory and Application of Colloidal Behavior*, R. H. Bogue (ed.), Vol. 2, p. 652 (1924).
