@@ -76,6 +76,7 @@ include = ["hb1926*"]
 hb1926 = ["_data/*.csv"]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 filterwarnings = [
   "error::RuntimeWarning",

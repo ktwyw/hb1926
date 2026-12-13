@@ -37,10 +37,12 @@ jobs:
           assert 'pandas' not in sys.modules
           assert len(hb1926.load_table3()) == 113
           assert len(hb1926.load_table4()) == 22
-          q_cf = hb1926.hb_capillary_flow_cm3_s(180.0, 0.0689, 24.48, 0.85, 0.025, 0.75)
-          q_gl = hb1926.hb_capillary_flow_cm3_s(180.0, 0.0689, 24.48, 0.85, 0.025, 0.75, method='gauss_legendre')
+          q_cf = float(hb1926.herschel_bulkley_capillary_flow(3200.0, 2.2, 0.85, 0.72, 5.0e-4, 0.12))
+          q_gl = hb1926.herschel_bulkley_capillary_flow_numerical(
+              3200.0, 2.2, 0.85, 0.72, 5.0e-4, 0.12, n_cells=64, method='gauss_legendre'
+          )
           assert np.isclose(q_cf, q_gl, rtol=1e-13)
-          print('Minimal wheel verified:', hb1926.__version__, float(q_cf))
+          print('Minimal wheel verified:', hb1926.__version__, q_cf)
           "
 
   verify:
