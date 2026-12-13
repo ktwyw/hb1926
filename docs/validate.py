@@ -346,6 +346,10 @@ def run_validation() -> tuple[list[CheckResult], str]:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="Run 3-tier stratified validation for hb1926.")
     parser.add_argument("--no-write", action="store_true", help="Do not write docs/VALIDATION.md.")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if any gate fails.")
